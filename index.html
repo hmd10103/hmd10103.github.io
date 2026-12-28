@@ -4529,11 +4529,10 @@
     </div>
         <div class="panel contact-form-panel">
       <h3 data-t-ar="أرسل لنا رسالة" data-t-en="Send us a message">أرسل لنا رسالة</h3>
-      <p class="sub" data-t-ar="املأ النموذج وستصلنا رسالتك مباشرة على بريدنا." data-t-en="Fill in the form and your message will reach our inbox directly.">املأ النموذج وستصلنا رسالتك مباشرة على بريدنا.</p>
-      <form class="contact-form" id="contact-form" action="https://formsubmit.co/b7oob@yahoo.com" method="POST" novalidate>
-        <input type="hidden" name="_next" value="https://b7oob.com/?sent=1#contact" />
-        <input type="hidden" name="_subject" id="cf-subject-hidden" value="NOVISTA contact" />
-        <input type="hidden" name="_template" value="table" />
+      <p class="sub" data-t-ar="املأ النموذج وستصلنا رسالتك مباشرة." data-t-en="Fill in the form and your message will reach us directly.">املأ النموذج وستصلنا رسالتك مباشرة.</p>
+      <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="b32b5115-bd66-4e45-b43c-7119638f5b31" />
+        <input type="hidden" name="from_name" value="NOVISTA Website" />
         <div class="cf-field">
           <label for="cf-name" data-t-ar="الاسم" data-t-en="Name">الاسم</label>
           <input type="text" id="cf-name" name="name" required maxlength="100" autocomplete="name" data-ph-ar="اسمك" data-ph-en="Your name" placeholder="اسمك" />
@@ -4550,7 +4549,7 @@
           <label for="cf-message" data-t-ar="رسالتك" data-t-en="Your message">رسالتك</label>
           <textarea id="cf-message" name="message" required maxlength="5000" data-ph-ar="اكتب رسالتك هنا…" data-ph-en="Write your message here…" placeholder="اكتب رسالتك هنا…"></textarea>
         </div>
-        <input type="text" name="_honey" class="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="checkbox" name="botcheck" class="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
         <div class="cf-actions">
           <button type="submit" class="cf-submit" id="cf-submit" data-t-ar="إرسال الرسالة" data-t-en="Send message">إرسال الرسالة</button>
           <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
@@ -4566,7 +4565,7 @@
           <a class="mail-addr" href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a>
           <button type="button" class="copy-btn copy-mail-btn" data-i18n="copy">نسخ البريد</button>
         </div>
-        <p class="sub" style="margin-top:18px" data-t-ar="راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. أو املأ نموذج التواصل أعلاه وستصلنا رسالتك على هذا البريد." data-t-en="Email us about FATIN, LAMSA, CASE FILE, the prompts, or any note about the site. Or fill in the contact form above and your message will reach this inbox.">راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. لا يوجد نموذج في هذه الصفحة ولا نجمع أي بيانات من الزوار؛ التواصل يتم مباشرة عبر بريدك.</p>
+        <p class="sub" style="margin-top:18px" data-t-ar="راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. أو املأ نموذج التواصل أعلاه وستصلنا رسالتك مباشرة." data-t-en="Email us about FATIN, LAMSA, CASE FILE, the prompts, or any note about the site. Or fill in the contact form above and your message will reach us directly.">راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. أو املأ نموذج التواصل أعلاه وستصلنا رسالتك مباشرة.</p>
       </div>
       <div class="panel">
         <h3 data-t-ar="روابط الموقع" data-t-en="Site links">روابط الموقع</h3>
@@ -5007,7 +5006,7 @@
         <h3>الروابط الخارجية</h3>
         <p>يحتوي الموقع على روابط لخدمات خارجية مثل YouTube وGoogle Play. عند انتقالك إليها تخضع لسياسات الخصوصية الخاصة بتلك الخدمات، ولسنا مسؤولين عن ممارساتها.</p>
         <h3>التواصل معنا</h3>
-        <p>إذا راسلتنا على البريد الإلكتروني <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a> أو عبر نموذج التواصل في الموقع، فستصلنا رسالتك عبر خدمة نماذج خارجية (FormSubmit) إلى بريد المطوّر، وسنستخدم اسمك وعنوانك ومحتوى رسالتك فقط للرد عليك، ولن نشاركها مع أي طرف ثالث لأغراض تسويقية.</p>
+        <p>إذا راسلتنا على البريد الإلكتروني <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a> أو عبر نموذج التواصل في الموقع، فستصلنا رسالتك عبر خدمة نماذج خارجية (Web3Forms) إلى بريد المطوّر، وسنستخدم اسمك وعنوانك ومحتوى رسالتك فقط للرد عليك، ولن نشاركها مع أي طرف ثالث لأغراض تسويقية.</p>
         <h3>تحديثات مستقبلية</h3>
         <p>إذا أضفنا مستقبلًا أدوات تحليلات أو أي خدمة أخرى تجمع بيانات، فسنحدّث هذه السياسة قبل تفعيلها أو بالتزامن معه، وسيظهر التحديث في هذه الصفحة مع تغيير تاريخ السريان.</p>
         <h3>الاستفسارات</h3>
@@ -5027,7 +5026,7 @@
         <h3>External links</h3>
         <p>The site links to external services such as YouTube and Google Play. Once you follow those links, the privacy policies of those services apply, and we are not responsible for their practices.</p>
         <h3>Contacting us</h3>
-        <p>If you email us at <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a> or use the contact form on this site, your message reaches the developer inbox through an external form service (FormSubmit), and we will use your name, address, and message only to reply to you, and will not share them with any third party for marketing.</p>
+        <p>If you email us at <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a> or use the contact form on this site, your message reaches the developer inbox through an external form service (Web3Forms), and we will use your name, address, and message only to reply to you, and will not share them with any third party for marketing.</p>
         <h3>Future changes</h3>
         <p>If we later add analytics or any other service that collects data, we will update this policy before or at the same time as enabling it, and the update will appear on this page with a new effective date.</p>
         <h3>Questions</h3>
@@ -6092,20 +6091,40 @@
     en:{sending:"Sending…",ok:"Your message was sent successfully. Thank you ✓",err:"Sending failed. Please try again or email us directly at b7oob@yahoo.com",fill:"Please fill in your name, a valid email, and your message."}
   };
   function lang(){return document.documentElement.lang==="en"?"en":"ar";}
-  if(/[?&]sent=1/.test(location.search)){status.textContent=T[lang()].ok;status.classList.add("ok");}
   form.addEventListener("submit",function(ev){
+    ev.preventDefault();
     var name=document.getElementById("cf-name").value.trim();
     var email=document.getElementById("cf-email").value.trim();
     var subject=document.getElementById("cf-subject").value.trim();
     var message=document.getElementById("cf-message").value.trim();
-    var honey=form.querySelector('[name="_honey"]').value;
     status.className="cf-status";
     if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!message){
-      ev.preventDefault();
       status.textContent=T[lang()].fill; status.classList.add("err"); return;
     }
-    document.getElementById("cf-subject-hidden").value="NOVISTA contact: "+(subject||name);
+    btn.disabled=true;
     status.textContent=T[lang()].sending;
+    fetch("https://api.web3forms.com/submit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        access_key:form.querySelector('[name="access_key"]').value,
+        from_name:"NOVISTA Website",
+        subject:"NOVISTA contact: "+(subject||name),
+        name:name,
+        email:email,
+        message:message,
+        botcheck:form.querySelector('[name="botcheck"]').checked
+      })
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d&&d.success){
+        status.textContent=T[lang()].ok; status.classList.add("ok");
+        form.reset();
+      }else{
+        status.textContent=T[lang()].err; status.classList.add("err");
+      }
+    }).catch(function(){
+      status.textContent=T[lang()].err; status.classList.add("err");
+    }).finally(function(){btn.disabled=false;});
   });
 })();
 </script>
