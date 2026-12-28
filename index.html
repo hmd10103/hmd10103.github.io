@@ -382,6 +382,36 @@
   .link-arrow svg{width:17px;height:17px}
   html[dir="rtl"] .link-arrow svg{transform:scaleX(-1)}
 
+
+  /* contact form */
+  .contact-form-panel{margin-bottom:26px;position:relative;overflow:hidden}
+  .contact-form-panel::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad)}
+  .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+  .cf-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .cf-field.full{grid-column:1/-1}
+  .cf-field label{font-weight:700;font-size:.92rem;color:var(--silver)}
+  .cf-field .opt{color:var(--faint);font-weight:400;font-size:.82rem}
+  .cf-field input,.cf-field textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line2);
+    background:rgba(5,6,15,.55);color:var(--ink);font-family:inherit;font-size:1rem;min-height:50px;transition:border-color .2s,box-shadow .2s}
+  .cf-field textarea{min-height:150px;resize:vertical;line-height:1.7}
+  .cf-field input::placeholder,.cf-field textarea::placeholder{color:var(--faint)}
+  .cf-field input:focus,.cf-field textarea:focus{outline:none;border-color:var(--violet2);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.28)}
+  .cf-field input[dir="ltr"]{text-align:left}
+  .cf-honey{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+  .cf-actions{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .cf-submit{border:none;cursor:pointer;background:var(--grad);color:#fff;font-family:inherit;font-weight:800;
+    font-size:1rem;border-radius:999px;padding:13px 38px;min-height:52px;box-shadow:0 12px 30px rgba(var(--acc-deep-rgb),.35);transition:.2s}
+  .cf-submit:hover:not(:disabled){transform:translateY(-2px)}
+  .cf-submit:disabled{opacity:.6;cursor:wait}
+  .cf-status{font-weight:700;font-size:.95rem;margin:0}
+  .cf-status.ok{color:#34d399}
+  .cf-status.err{color:#fb7185}
+  .cf-note{grid-column:1/-1;color:var(--faint);font-size:.85rem;font-weight:300;margin:0}
+  html[data-theme="light"] .cf-field input,html[data-theme="light"] .cf-field textarea{background:#fff;color:var(--ink)}
+  html[data-theme="light"] .cf-status.ok{color:#047857}
+  html[data-theme="light"] .cf-status.err{color:#be123c}
+  @media (max-width:640px){.contact-form{grid-template-columns:1fr}.cf-submit{width:100%}}
+
   /* language-specific content, including app covers and icons:
      each app carries an Arabic and an English image; only the one
      matching the page language is shown, so switching is instant. */
@@ -4497,7 +4527,35 @@
       <h1 id="contact-page-title" data-t-ar="تواصل مع نوفيستا" data-t-en="Contact NOVISTA">تواصل مع نوفيستا</h1>
       <p data-i18n="contact_sub">لأي استفسار أو ملاحظة حول تطبيقات نوفيستا، يمكنك مراسلتنا على البريد التالي.</p>
     </div>
-    <div class="contact-grid">
+        <div class="panel contact-form-panel">
+      <h3 data-t-ar="أرسل لنا رسالة" data-t-en="Send us a message">أرسل لنا رسالة</h3>
+      <p class="sub" data-t-ar="املأ النموذج وستصلنا رسالتك مباشرة على بريدنا، دون مغادرة الصفحة." data-t-en="Fill in the form and your message will reach our inbox directly, without leaving this page.">املأ النموذج وستصلنا رسالتك مباشرة على بريدنا، دون مغادرة الصفحة.</p>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="cf-field">
+          <label for="cf-name" data-t-ar="الاسم" data-t-en="Name">الاسم</label>
+          <input type="text" id="cf-name" name="name" required maxlength="100" autocomplete="name" data-ph-ar="اسمك" data-ph-en="Your name" placeholder="اسمك" />
+        </div>
+        <div class="cf-field">
+          <label for="cf-email" data-t-ar="بريدك الإلكتروني" data-t-en="Your email">بريدك الإلكتروني</label>
+          <input type="email" id="cf-email" name="email" required maxlength="150" autocomplete="email" dir="ltr" data-ph-ar="name@example.com" data-ph-en="name@example.com" placeholder="name@example.com" />
+        </div>
+        <div class="cf-field full">
+          <label for="cf-subject"><span data-t-ar="الموضوع" data-t-en="Subject">الموضوع</span> <span class="opt" data-t-ar="(اختياري)" data-t-en="(optional)">(اختياري)</span></label>
+          <input type="text" id="cf-subject" name="subject" maxlength="150" data-ph-ar="مثال: ملاحظة على تطبيق فطين" data-ph-en="e.g. Feedback about the FATIN app" placeholder="مثال: ملاحظة على تطبيق فطين" />
+        </div>
+        <div class="cf-field full">
+          <label for="cf-message" data-t-ar="رسالتك" data-t-en="Your message">رسالتك</label>
+          <textarea id="cf-message" name="message" required maxlength="5000" data-ph-ar="اكتب رسالتك هنا…" data-ph-en="Write your message here…" placeholder="اكتب رسالتك هنا…"></textarea>
+        </div>
+        <input type="text" name="_honey" class="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="cf-actions">
+          <button type="submit" class="cf-submit" id="cf-submit" data-t-ar="إرسال الرسالة" data-t-en="Send message">إرسال الرسالة</button>
+          <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="cf-note" data-t-ar="لا ترسل كلمات مرور أو بيانات بنكية؛ لن نطلبها منك أبدًا." data-t-en="Never send passwords or bank details; we will never ask for them.">لا ترسل كلمات مرور أو بيانات بنكية؛ لن نطلبها منك أبدًا.</p>
+      </form>
+    </div>
+<div class="contact-grid">
       <div class="panel">
         <h3 data-i18n="mail_title">البريد الإلكتروني</h3>
         <p class="sub" data-i18n="mail_sub">بريد التواصل الرسمي للاستوديو:</p>
@@ -4505,7 +4563,7 @@
           <a class="mail-addr" href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a>
           <button type="button" class="copy-btn copy-mail-btn" data-i18n="copy">نسخ البريد</button>
         </div>
-        <p class="sub" style="margin-top:18px" data-t-ar="راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. لا يوجد نموذج في هذه الصفحة ولا نجمع أي بيانات من الزوار؛ التواصل يتم مباشرة عبر بريدك." data-t-en="Email us about FATIN, LAMSA, CASE FILE, the prompts, or any note about the site. There is no form on this page and we collect no visitor data; contact happens directly through your email.">راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. لا يوجد نموذج في هذه الصفحة ولا نجمع أي بيانات من الزوار؛ التواصل يتم مباشرة عبر بريدك.</p>
+        <p class="sub" style="margin-top:18px" data-t-ar="راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. أو املأ نموذج التواصل أعلاه وستصلنا رسالتك على هذا البريد." data-t-en="Email us about FATIN, LAMSA, CASE FILE, the prompts, or any note about the site. Or fill in the contact form above and your message will reach this inbox.">راسلنا بخصوص فطين أو لمسة أو ملف القضية أو البرومات أو أي ملاحظة على الموقع. لا يوجد نموذج في هذه الصفحة ولا نجمع أي بيانات من الزوار؛ التواصل يتم مباشرة عبر بريدك.</p>
       </div>
       <div class="panel">
         <h3 data-t-ar="روابط الموقع" data-t-en="Site links">روابط الموقع</h3>
@@ -4933,11 +4991,11 @@
     <div class="panel privacy-card">
       <p class="anchor-row"><span data-i18n="priv_direct">الرابط المباشر لهذه الصفحة:</span> <code class="anchor-chip">#privacy-website</code></p>
       <div class="only-ar" dir="rtl" lang="ar">
-        <p class="updated">تاريخ السريان: 27 ديسمبر 2026</p>
+        <p class="updated">تاريخ السريان: 28 ديسمبر 2026</p>
         <p>توضح هذه السياسة كيف يتعامل موقع <strong>b7oob.com</strong> (موقع NOVISTA App Studio التعريفي) مع بيانات زواره. وهي خاصة بالموقع نفسه، وتختلف عن سياسات خصوصية تطبيقاتنا المنشورة في هذا الموقع.</p>
         <h3>ما لا نجمعه</h3>
         <ul>
-          <li>الموقع صفحة تعريفية ثابتة: لا حسابات مستخدمين، ولا نماذج تسجيل، ولا نطلب اسمك أو بريدك أو أي بيانات شخصية عند التصفح.</li>
+          <li>الموقع صفحة تعريفية ثابتة: لا حسابات مستخدمين ولا نماذج تسجيل، ولا نطلب أي بيانات شخصية عند التصفح. الاستثناء الوحيد نموذج التواصل في صفحة التواصل، حيث ترسل اسمك وبريدك ورسالتك باختيارك.</li>
           <li>يستخدم الموقع Google AdSense لعرض الإعلانات؛ وقد تستخدم Google وشركاؤها ملفات تعريف ارتباط (كوكيز) ومعرّفات لعرض إعلانات مخصصة أو غير مخصصة وقياس أدائها، وفق <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">سياسة Google للإعلانات</a>. لا نستخدم أدوات تحليلات لقياس الزوار.</li>
           <li>زر «نسخ البرومت» و«نسخ البريد» يعملان داخل متصفحك فقط، ولا يُرسل أي شيء إلينا.</li>
         </ul>
@@ -4946,18 +5004,18 @@
         <h3>الروابط الخارجية</h3>
         <p>يحتوي الموقع على روابط لخدمات خارجية مثل YouTube وGoogle Play. عند انتقالك إليها تخضع لسياسات الخصوصية الخاصة بتلك الخدمات، ولسنا مسؤولين عن ممارساتها.</p>
         <h3>التواصل معنا</h3>
-        <p>إذا راسلتنا على البريد الإلكتروني <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a> فسنستخدم عنوانك ومحتوى رسالتك فقط للرد عليك، ولن نشاركهما مع أي طرف ثالث لأغراض تسويقية.</p>
+        <p>إذا راسلتنا على البريد الإلكتروني <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a> أو عبر نموذج التواصل في الموقع، فستصلنا رسالتك عبر خدمة نماذج خارجية (FormSubmit) إلى بريد المطوّر، وسنستخدم اسمك وعنوانك ومحتوى رسالتك فقط للرد عليك، ولن نشاركها مع أي طرف ثالث لأغراض تسويقية.</p>
         <h3>تحديثات مستقبلية</h3>
         <p>إذا أضفنا مستقبلًا أدوات تحليلات أو أي خدمة أخرى تجمع بيانات، فسنحدّث هذه السياسة قبل تفعيلها أو بالتزامن معه، وسيظهر التحديث في هذه الصفحة مع تغيير تاريخ السريان.</p>
         <h3>الاستفسارات</h3>
         <p>لأي سؤال عن خصوصية هذا الموقع، تواصل معنا عبر البريد الإلكتروني: <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a>.</p>
       </div>
       <div class="only-en" dir="ltr" lang="en">
-        <p class="updated">Effective date: 27 December 2026</p>
+        <p class="updated">Effective date: 28 December 2026</p>
         <p>This policy explains how the <strong>b7oob.com</strong> website (the NOVISTA App Studio showcase site) handles visitor data. It covers the website itself and is separate from the privacy policies of our apps published on this site.</p>
         <h3>What we do not collect</h3>
         <ul>
-          <li>The site is a static showcase page: there are no user accounts and no sign-up forms, and we do not ask for your name, email, or any personal data while you browse.</li>
+          <li>The site is a static showcase page: there are no user accounts and no sign-up forms, and we ask for no personal data while you browse. The only exception is the contact form on the contact page, where you choose to send your name, email, and message.</li>
           <li>The site uses Google AdSense to show ads; Google and its partners may use cookies and identifiers to serve personalized or non-personalized ads and measure their performance, as described in <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google’s advertising policy</a>. We use no analytics tools to measure visitors.</li>
           <li>The “Copy prompt” and “Copy email” buttons work entirely inside your browser; nothing is sent to us.</li>
         </ul>
@@ -4966,7 +5024,7 @@
         <h3>External links</h3>
         <p>The site links to external services such as YouTube and Google Play. Once you follow those links, the privacy policies of those services apply, and we are not responsible for their practices.</p>
         <h3>Contacting us</h3>
-        <p>If you email us at <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a>, we will use your address and message only to reply to you, and we will not share them with any third party for marketing.</p>
+        <p>If you email us at <a href="mailto:b7oob@yahoo.com">b7oob@yahoo.com</a> or use the contact form on this site, your message reaches the developer inbox through an external form service (FormSubmit), and we will use your name, address, and message only to reply to you, and will not share them with any third party for marketing.</p>
         <h3>Future changes</h3>
         <p>If we later add analytics or any other service that collects data, we will update this policy before or at the same time as enabling it, and the update will appear on this page with a new effective date.</p>
         <h3>Questions</h3>
@@ -5160,7 +5218,7 @@
       lamsa_f3:"حماية وأمان", lamsa_f4:"معلومات الجهاز",
       lamsa_cover_alt:"لمسة LAMSA — أدوات ذكية لعناية شاملة بهاتفك", lamsa_icon_alt:"أيقونة تطبيق لمسة",
       contact_tag:"التواصل", contact_title:"بخصوص تطبيقاتنا",
-      contact_sub:"لأي استفسار أو ملاحظة حول تطبيقات نوفيستا، يمكنك مراسلتنا على البريد التالي.",
+      contact_sub:"لأي استفسار أو ملاحظة حول تطبيقات نوفيستا، املأ النموذج التالي أو راسلنا على البريد.",
       mail_title:"البريد الإلكتروني", mail_sub:"بريد التواصل الرسمي للاستوديو:",
       copy:"نسخ البريد", copied:"تم النسخ ✓",
       privacy_title:"سياسة الخصوصية",
@@ -5242,7 +5300,7 @@
       lamsa_f3:"Protection & security", lamsa_f4:"Device info",
       lamsa_cover_alt:"LAMSA — smart tools for complete care of your phone", lamsa_icon_alt:"LAMSA app icon",
       contact_tag:"Contact", contact_title:"About our apps",
-      contact_sub:"For any question or feedback about NOVISTA apps, you can reach us at the email below.",
+      contact_sub:"For any question or feedback about NOVISTA apps, fill in the form below or email us.",
       mail_title:"Email", mail_sub:"The studio's official contact email:",
       copy:"Copy email", copied:"Copied ✓",
       privacy_title:"Privacy Policy",
@@ -5338,7 +5396,7 @@
       en:{t:"CASE FILE Privacy Policy | NOVISTA",d:"The full CASE FILE app privacy policy: local saving, advertising, purchases and deleting your data."}},
     "privacy-lamsa":{ar:{t:"سياسة خصوصية لمسة | LAMSA | NOVISTA",d:"النص الكامل لسياسة خصوصية تطبيق لمسة LAMSA: المعالجة المحلية والصلاحيات والإعلانات والمشتريات."},
       en:{t:"LAMSA Privacy Policy | NOVISTA",d:"The full LAMSA app privacy policy: local processing, permissions, advertising and purchases."}},
-    "privacy-website":{ar:{t:"سياسة خصوصية موقع NOVISTA | b7oob.com",d:"كيف يتعامل موقع b7oob.com مع بيانات الزوار: لا حسابات ولا نماذج، وإعلانات Google AdSense، والروابط الخارجية."},
+    "privacy-website":{ar:{t:"سياسة خصوصية موقع NOVISTA | b7oob.com",d:"كيف يتعامل موقع b7oob.com مع بيانات الزوار: لا حسابات، ونموذج تواصل يصل لبريد المطوّر، وإعلانات Google AdSense، والروابط الخارجية."},
       en:{t:"NOVISTA Website Privacy Policy | b7oob.com",d:"How b7oob.com handles visitor data: no accounts or forms, Google AdSense advertising, and external links."}},
     terms:{ar:{t:"شروط استخدام موقع NOVISTA | b7oob.com",d:"شروط استخدام موقع b7oob.com ومكتبة البرومات: استخدام البرومات والصور والملكية الفكرية والروابط الخارجية."},
       en:{t:"NOVISTA Website Terms of Use | b7oob.com",d:"Terms for using b7oob.com and its prompt library: using prompts and images, intellectual property and external links."}},
@@ -5402,6 +5460,11 @@
     for (var an = 0; an < ariaNodes.length; an++){
       var anv = ariaNodes[an].getAttribute(lang === "en" ? "data-t-aria-en" : "data-t-aria-ar");
       if (anv != null) ariaNodes[an].setAttribute("aria-label", anv);
+    }
+    var phNodes = document.querySelectorAll("[data-ph-ar]");
+    for (var ph = 0; ph < phNodes.length; ph++){
+      var phv = phNodes[ph].getAttribute(lang === "en" ? "data-ph-en" : "data-ph-ar");
+      if (phv != null) phNodes[ph].setAttribute("placeholder", phv);
     }
     refreshPromptLabels();
     if (window.__novistaTools) window.__novistaTools();
@@ -6014,6 +6077,47 @@
       })(cards[i]);
     }
   })();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById("contact-form");
+  if(!form) return;
+  var status=document.getElementById("cf-status"), btn=document.getElementById("cf-submit");
+  var T={
+    ar:{sending:"جارٍ الإرسال…",ok:"تم إرسال رسالتك بنجاح، شكرًا لتواصلك ✓",err:"تعذّر الإرسال، حاول مرة أخرى أو راسلنا مباشرة على b7oob@yahoo.com",fill:"فضلًا املأ الاسم وبريدًا صحيحًا ورسالتك."},
+    en:{sending:"Sending…",ok:"Your message was sent successfully. Thank you ✓",err:"Sending failed. Please try again or email us directly at b7oob@yahoo.com",fill:"Please fill in your name, a valid email, and your message."}
+  };
+  function lang(){return document.documentElement.lang==="en"?"en":"ar";}
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var name=document.getElementById("cf-name").value.trim();
+    var email=document.getElementById("cf-email").value.trim();
+    var subject=document.getElementById("cf-subject").value.trim();
+    var message=document.getElementById("cf-message").value.trim();
+    var honey=form.querySelector('[name="_honey"]').value;
+    status.className="cf-status";
+    if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!message){
+      status.textContent=T[lang()].fill; status.classList.add("err"); return;
+    }
+    btn.disabled=true; status.textContent=T[lang()].sending;
+    fetch("https://formsubmit.co/ajax/b7oob@yahoo.com",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({name:name,email:email,subject:subject||"رسالة من موقع NOVISTA",message:message,_honey:honey,_subject:"NOVISTA contact: "+(subject||name),_template:"table"})
+    }).then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
+    .then(function(res){
+      btn.disabled=false;
+      if(res.ok&&(res.d.success==="true"||res.d.success===true)){
+        status.textContent=T[lang()].ok; status.classList.add("ok"); form.reset();
+      }else{
+        status.textContent=T[lang()].err; status.classList.add("err");
+      }
+    }).catch(function(){
+      btn.disabled=false; status.textContent=T[lang()].err; status.classList.add("err");
+    });
+  });
+})();
 </script>
 </body>
 </html>
