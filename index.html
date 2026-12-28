@@ -373,7 +373,7 @@
   .yt-actions{position:relative;display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
   .btn.yt-sub{background:linear-gradient(120deg,#ff2e4d,#d9002b);color:#fff;box-shadow:0 10px 28px rgba(255,0,51,.35)}
   .btn.yt-sub:hover{transform:translateY(-2px)}
-  @media (max-width:640px){.yt-card{padding:28px 22px;flex-direction:column;text-align:center;gap:16px}.yt-actions{margin-top:2px;justify-content:center}
+  @media (max-width:640px){.yt-card{padding:28px 22px;flex-direction:column;align-items:center;text-align:center;gap:16px}.yt-body{flex:none;width:100%}.yt-actions{margin-top:0;justify-content:center}
     .yt-body p{margin-inline:auto}.yt-actions{justify-content:center}}
 
 
@@ -4123,7 +4123,7 @@
     <div class="sec-head">
       <span class="tag" data-t-ar="قناتنا على يوتيوب" data-t-en="Our YouTube channel">قناتنا على يوتيوب</span>
       <h2 id="videos-title" data-t-ar="فيديوهات NOVISTA على يوتيوب" data-t-en="NOVISTA Videos on YouTube">فيديوهات NOVISTA على يوتيوب</h2>
-      <p data-t-ar="كل فيديوهات قناة NOVISTA للموسيقى والأغاني، الأحدث أولًا، ٣ فيديوهات في كل صفحة. اضغط أي فيديو لتشغيله هنا داخل الصفحة." data-t-en="All videos from the NOVISTA music and songs channel, newest first, 3 videos per page. Tap any video to play it right here on the page.">كل فيديوهات قناة NOVISTA للموسيقى والأغاني، الأحدث أولًا، ٣ فيديوهات في كل صفحة. اضغط أي فيديو لتشغيله هنا داخل الصفحة.</p>
+      <p data-t-ar="كل فيديوهات قناة NOVISTA للموسيقى والأغاني، الأحدث أولًا، ٦ فيديوهات في كل صفحة. اضغط أي فيديو لتشغيله هنا داخل الصفحة." data-t-en="All videos from the NOVISTA music and songs channel, newest first, 6 videos per page. Tap any video to play it right here on the page.">كل فيديوهات قناة NOVISTA للموسيقى والأغاني، الأحدث أولًا، ٦ فيديوهات في كل صفحة. اضغط أي فيديو لتشغيله هنا داخل الصفحة.</p>
     </div>
     <div class="prompt-grid video-grid" id="video-grid">
     <article class="prompt-card video-card" data-cat="all">
@@ -6246,7 +6246,7 @@
   var renderAiTools = makePager("ai-tools", "ai-tools-grid", "ai-tools-pagination",
     "أداة", "tools", "صفحات الأدوات", "AI tool pages");
   var renderVideos = makePager("videos", "video-grid", "video-pagination",
-    "فيديو", "videos", "صفحات الفيديوهات", "Video pages", 3);
+    "فيديو", "videos", "صفحات الفيديوهات", "Video pages", 6);
   window.__novistaPagination = function(){ renderPrompts(false); renderShortcuts(false); renderWallpapers(false); renderAiTools(false); renderVideos(false); };
   /* Play a video inside the page; the YouTube player loads only on tap. */
   document.addEventListener("click", function(ev){
