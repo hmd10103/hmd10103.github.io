@@ -19,7 +19,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://b7oob.com/" />
 <link rel="alternate" hreflang="ar" href="https://b7oob.com/" />
-<link rel="alternate" hreflang="en" href="https://b7oob.com/" />
+<link rel="alternate" hreflang="en" href="https://b7oob.com/en/" />
 <link rel="alternate" hreflang="x-default" href="https://b7oob.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="NOVISTA App Studio" />
@@ -1217,7 +1217,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="fatin_f4">تلميحات وحذف إجابات</span></li>
         </ul>
         <div class="app-actions">
-        <span class="play-btn" aria-label="Google Play">
+        <span class="play-btn" aria-label="Google Play" data-play-url="https://play.google.com/store/apps/details?id=com.fatin.fatin&amp;utm_source=novista&amp;utm_medium=website&amp;utm_campaign=fatin_launch">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.2v17.6c0 .5.6.8 1 .5l9.7-8.8L5.5 2.7c-.4-.3-1 0-1 .5Z" opacity=".95"/><path d="m15.2 12 3.1-2.8 2.2 1.3c.8.5.8 1.5 0 2l-2.2 1.3-3.1-1.8Z" opacity=".7"/><path d="m15.2 12-9.7 8.8c.3.2.7.2 1.1-.1l11.7-6.9L15.2 12Z" opacity=".55"/><path d="M6.6 2.4 18.3 9.2l-3.1 2.8L5.5 2.7c.3-.3.7-.4 1.1-.3Z" opacity=".8"/></svg>
           <span><small data-i18n="play_small">قريبًا على</small><b>Google Play</b></span>
         </span>
@@ -4648,7 +4648,7 @@
         <span class="badge"><i></i><span data-t-ar="في الاختبار المغلق — قريبًا على Google Play" data-t-en="In closed testing — coming soon to Google Play">في الاختبار المغلق — قريبًا على Google Play</span></span>
         <p style="margin-top:16px" data-i18n="fatin_desc">لعبة ذكاء عربية تتحدى عقلك كل يوم: أسئلة متنوعة في تصنيفات متعددة، تحدٍّ يومي جديد، ونقاط ومكافآت تحفّزك على الاستمرار والتقدّم في المستويات.</p>
         <div class="app-actions">
-        <span class="play-btn" aria-label="Google Play">
+        <span class="play-btn" aria-label="Google Play" data-play-url="https://play.google.com/store/apps/details?id=com.fatin.fatin&amp;utm_source=novista&amp;utm_medium=website&amp;utm_campaign=fatin_launch">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.2v17.6c0 .5.6.8 1 .5l9.7-8.8L5.5 2.7c-.4-.3-1 0-1 .5Z" opacity=".95"/><path d="m15.2 12 3.1-2.8 2.2 1.3c.8.5.8 1.5 0 2l-2.2 1.3-3.1-1.8Z" opacity=".7"/><path d="m15.2 12-9.7 8.8c.3.2.7.2 1.1-.1l11.7-6.9L15.2 12Z" opacity=".55"/><path d="M6.6 2.4 18.3 9.2l-3.1 2.8L5.5 2.7c.3-.3.7-.4 1.1-.3Z" opacity=".8"/></svg>
           <span><small data-i18n="play_small">قريبًا على</small><b>Google Play</b></span>
         </span>
@@ -6265,11 +6265,17 @@
   }
   window.addEventListener("hashchange", route);
 
-  btnAr.addEventListener("click", function(){ apply("ar", true); });
-  btnEn.addEventListener("click", function(){ apply("en", true); });
+  /* Each language has its own URL: Arabic at /, English at /en/
+     (hreflang pair in <head>), so Google can index both versions. */
+  function goLang(next){
+    var hash = isViewHash(location.hash) ? location.hash : "";
+    location.href = (next === "en" ? "/en/" : "/") + hash;
+  }
+  btnAr.addEventListener("click", function(){ if (lang !== "ar") goLang("ar"); });
+  btnEn.addEventListener("click", function(){ if (lang !== "en") goLang("en"); });
 
-  /* Deep link (#en / #ar) may preselect; otherwise Arabic. */
-  if (location.hash === "#en") apply("en"); else apply("ar");
+  /* /en/ is English; #en deep link still preselects; otherwise Arabic. */
+  if (/^\/en(\/|$)/.test(location.pathname) || location.hash === "#en") apply("en"); else apply("ar");
   route(); /* direct policy link opens on that policy page alone */
 
   /* ---------- AI prompts: filter, expand, copy ---------- */
