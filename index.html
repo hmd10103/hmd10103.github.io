@@ -418,6 +418,16 @@
   @media (prefers-reduced-motion:reduce){.video-watch,.video-watch svg,.video-watch::before{transition:none}
     .video-watch:hover{transform:none}.video-watch:hover svg{transform:none}}
   .video-frame{width:100%;height:100%;border:0;display:block}
+  .yt-top{margin-top:28px}
+  .yt-top-head{margin:0 0 18px}
+  .yt-top-head h3{margin:0 0 4px;font-size:1.25rem;font-weight:800}
+  .yt-top-head p{margin:0;color:var(--muted);font-weight:300}
+  .video-views{display:flex;align-items:center;gap:7px;margin:2px 0 10px;color:var(--muted);font-size:.92rem;font-weight:700}
+  .video-views svg{width:19px;height:19px;flex:none;color:var(--acc-soft)}
+  .video-rank{position:absolute;top:12px;inset-inline-start:12px;z-index:2;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem;pointer-events:none;
+    background:linear-gradient(145deg,rgba(var(--acc-bright-rgb),.95),rgba(var(--acc-deep-rgb),.95));
+    border:2px solid rgba(255,255,255,.65);box-shadow:0 8px 20px rgba(var(--acc-deep-rgb),.45)}
 
   /* contact */
   .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
@@ -4139,6 +4149,57 @@
         <a class="btn ghost" href="#videos"><span data-t-ar="كل الفيديوهات" data-t-en="All videos">كل الفيديوهات</span></a>
       </div>
     </div>
+
+    <div class="yt-top">
+      <div class="yt-top-head">
+        <h3 data-t-ar="الأعلى مشاهدة على القناة" data-t-en="Most watched on the channel">الأعلى مشاهدة على القناة</h3>
+        <p data-t-ar="أعلى ثلاثة فيديوهات مشاهدة — اضغط أي فيديو لتشغيله هنا داخل الصفحة." data-t-en="The three most-watched videos — tap any video to play it right here on the page.">أعلى ثلاثة فيديوهات مشاهدة — اضغط أي فيديو لتشغيله هنا داخل الصفحة.</p>
+      </div>
+      <div class="prompt-grid video-grid" id="top-video-grid">
+    <article class="prompt-card video-card" data-cat="all">
+      <figure class="prompt-media video-media">
+        <button type="button" class="video-play" data-video="4MepWfkpUM0" aria-label="تشغيل الفيديو: لو بتعرف (Lou Bet3ref) - النسخة الأولى 💞 أغنية لبنانية رومانسية 2026 - 2025">
+          <img src="https://i.ytimg.com/vi/4MepWfkpUM0/sddefault.jpg" alt="لو بتعرف (Lou Bet3ref) - النسخة الأولى 💞 أغنية لبنانية رومانسية 2026 - 2025" width="720" height="404" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.src.replace(/(hq720|sddefault)/,'hqdefault');}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src=this.src.replace('hqdefault','mqdefault');}" loading="lazy" decoding="async" />
+          <span class="video-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/></svg></span>
+        </button>
+        <span class="video-rank" aria-hidden="true">١</span>
+      </figure>
+      <div class="prompt-body">
+        <h3>لو بتعرف (Lou Bet3ref) - النسخة الأولى 💞 أغنية لبنانية رومانسية 2026 - 2025</h3>
+        <p class="video-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span data-t-ar="١٦٬١١٤ مشاهدة" data-t-en="16,114 views">١٦٬١١٤ مشاهدة</span></p>
+        <p class="video-watch-wrap"><a class="video-watch" href="https://www.youtube.com/watch?v=4MepWfkpUM0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12Z"/></svg><span data-t-ar="مشاهدة على يوتيوب" data-t-en="Watch on YouTube">مشاهدة على يوتيوب</span></a></p>
+      </div>
+    </article>
+    <article class="prompt-card video-card" data-cat="all">
+      <figure class="prompt-media video-media">
+        <button type="button" class="video-play" data-video="iCsQnG1DQfk" aria-label="تشغيل الفيديو: قلب العالم | أغنية حب جديدة 2026 - 2025 💖Heart of the World - Official Music Video">
+          <img src="https://i.ytimg.com/vi/iCsQnG1DQfk/sddefault.jpg" alt="قلب العالم | أغنية حب جديدة 2026 - 2025 💖Heart of the World - Official Music Video" width="720" height="404" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.src.replace(/(hq720|sddefault)/,'hqdefault');}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src=this.src.replace('hqdefault','mqdefault');}" loading="lazy" decoding="async" />
+          <span class="video-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/></svg></span>
+        </button>
+        <span class="video-rank" aria-hidden="true">٢</span>
+      </figure>
+      <div class="prompt-body">
+        <h3>قلب العالم | أغنية حب جديدة 2026 - 2025 💖Heart of the World - Official Music Video</h3>
+        <p class="video-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span data-t-ar="١٣٬٠١٤ مشاهدة" data-t-en="13,014 views">١٣٬٠١٤ مشاهدة</span></p>
+        <p class="video-watch-wrap"><a class="video-watch" href="https://www.youtube.com/watch?v=iCsQnG1DQfk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12Z"/></svg><span data-t-ar="مشاهدة على يوتيوب" data-t-en="Watch on YouTube">مشاهدة على يوتيوب</span></a></p>
+      </div>
+    </article>
+    <article class="prompt-card video-card" data-cat="all">
+      <figure class="prompt-media video-media">
+        <button type="button" class="video-play" data-video="ROIqw6ne8W4" aria-label="تشغيل الفيديو: قلبي وياك | اقوى اغنية رومانسية 2025 – My Heart With You 2026 (Official Audio)">
+          <img src="https://i.ytimg.com/vi/ROIqw6ne8W4/hq720.jpg" alt="قلبي وياك | اقوى اغنية رومانسية 2025 – My Heart With You 2026 (Official Audio)" width="720" height="404" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.src.replace(/(hq720|sddefault)/,'hqdefault');}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src=this.src.replace('hqdefault','mqdefault');}" loading="lazy" decoding="async" />
+          <span class="video-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/></svg></span>
+        </button>
+        <span class="video-rank" aria-hidden="true">٣</span>
+      </figure>
+      <div class="prompt-body">
+        <h3>قلبي وياك | اقوى اغنية رومانسية 2025 – My Heart With You 2026 (Official Audio)</h3>
+        <p class="video-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span data-t-ar="١٠٬٧٦٨ مشاهدة" data-t-en="10,768 views">١٠٬٧٦٨ مشاهدة</span></p>
+        <p class="video-watch-wrap"><a class="video-watch" href="https://www.youtube.com/watch?v=ROIqw6ne8W4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12Z"/></svg><span data-t-ar="مشاهدة على يوتيوب" data-t-en="Watch on YouTube">مشاهدة على يوتيوب</span></a></p>
+      </div>
+    </article>
+      </div>
+    </div>
   </section>
 
 
@@ -6276,10 +6337,21 @@
   var renderVideos = makePager("videos", "video-grid", "video-pagination",
     "فيديو", "videos", "صفحات الفيديوهات", "Video pages", 6);
   window.__novistaPagination = function(){ renderPrompts(false); renderShortcuts(false); renderWallpapers(false); renderAiTools(false); renderVideos(false); };
-  /* Play a video inside the page; the YouTube player loads only on tap. */
+  /* Play a video inside the page; the YouTube player loads only on tap.
+     Starting another video, or leaving the view, stops the current one
+     and restores its thumbnail button. */
+  function stopVideos(){
+    var frames = document.querySelectorAll(".video-frame");
+    for (var i = 0; i < frames.length; i++){
+      if (frames[i]._playBtn && frames[i].parentNode)
+        frames[i].parentNode.replaceChild(frames[i]._playBtn, frames[i]);
+      else if (frames[i].parentNode) frames[i].parentNode.removeChild(frames[i]);
+    }
+  }
   document.addEventListener("click", function(ev){
     var play = ev.target.closest ? ev.target.closest(".video-play") : null;
     if (!play) return;
+    stopVideos();
     var id = play.getAttribute("data-video");
     var frame = document.createElement("iframe");
     frame.className = "video-frame";
@@ -6287,8 +6359,10 @@
     frame.title = play.getAttribute("aria-label") || "YouTube video";
     frame.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
     frame.setAttribute("allowfullscreen", "");
+    frame._playBtn = play;
     play.parentNode.replaceChild(frame, play);
   });
+  window.addEventListener("hashchange", stopVideos);
 
   function copyText(text, done){
     if (navigator.clipboard && navigator.clipboard.writeText){
