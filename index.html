@@ -932,6 +932,9 @@
   .fx-init{opacity:0;transform:translateY(20px);
     transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.3,1)}
   .fx-init.fx-in{opacity:1;transform:none}
+  /* Inner pages must never stay hidden behind the reveal effect */
+  section.page-view.fx-init,section.privacy-page.fx-init,section.prompts-page.fx-init{
+    opacity:1;transform:none}
   .prompt-card,.cat-card,.cross-card,.tool-card,.yt-card,.panel{
     transition:transform .3s cubic-bezier(.22,.8,.3,1),border-color .25s ease,box-shadow .3s ease}
   .prompt-card:hover,.cat-card:hover,.cross-card:hover,.yt-card:hover{
@@ -6411,13 +6414,15 @@
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   if (reduced || !("IntersectionObserver" in window)) return;
-  var sel = ".prompt-card,.explore-card,.cat-card,.cross-card,.tool-card,.yt-card,.panel,section.wrap:not(.reveal)";
+  /* Never hide whole page sections: a long inner page can never reach a
+     ratio threshold, so it would stay invisible. Cards/panels only. */
+  var sel = ".prompt-card,.explore-card,.cat-card,.cross-card,.tool-card,.yt-card,.panel";
   var els = document.querySelectorAll(sel);
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (en.isIntersecting){ en.target.classList.add("fx-in"); io.unobserve(en.target); }
     });
-  }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -4% 0px" });
   for (var i = 0; i < els.length; i++){
     var el = els[i];
     if (el.classList.contains("reveal")) continue;
@@ -6428,6 +6433,23 @@
     el.style.transitionDelay = (idx * 45) + "ms";
     io.observe(el);
   }
+  /* Safety net: anything already on screen (e.g. right after opening an
+     inner page by hash) is shown at once, no scrolling needed. */
+  function showOnScreen(){
+    var vh = window.innerHeight || 0;
+    for (var k = 0; k < els.length; k++){
+      var r = els[k].getBoundingClientRect();
+      if (r.height > 0 && r.top < vh && r.bottom > 0){
+        els[k].classList.add("fx-in"); io.unobserve(els[k]);
+      }
+    }
+  }
+  window.addEventListener("hashchange", function(){
+    window.requestAnimationFrame(showOnScreen);
+    setTimeout(showOnScreen, 60);
+  });
+  window.requestAnimationFrame(showOnScreen);
+  setTimeout(showOnScreen, 400);
 })();
 </script>
 </body>
