@@ -5490,15 +5490,20 @@
       copies[j].querySelector(".copy-label").textContent = cardLabels(copies[j]).copy;
   }
 
-  /* Pagination: 10 per page, numbered, works with category filters.
+  /* Pagination: 12 per page, newest first, numbered, works with category filters.
      Used by the prompts page and the AI shortcuts page. */
   function pageDigits(n){ return lang === "ar" ? String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }) : String(n); }
   function makePager(sectionId, gridId, pagerId, nounAr, nounEn, labelAr, labelEn){
     var section = document.getElementById(sectionId);
     var filterBtns = section.querySelectorAll(".filter-btn");
-    var cards = document.querySelectorAll("#" + gridId + " .prompt-card");
+    /* Newest first: cards are authored oldest-to-newest, so reverse
+       both the list and the DOM order; filtering keeps newest first. */
+    var cards = Array.prototype.slice.call(
+      document.querySelectorAll("#" + gridId + " .prompt-card")).reverse();
+    var grid = document.getElementById(gridId);
+    for (var r = 0; r < cards.length; r++) grid.appendChild(cards[r]);
     var pager = document.getElementById(pagerId);
-    var PAGE_SIZE = 10, pageCat = "all", pageNum = 1;
+    var PAGE_SIZE = 12, pageCat = "all", pageNum = 1;
     function render(scroll){
       var matching = [];
       for (var c = 0; c < cards.length; c++)
