@@ -56,7 +56,7 @@ function cardHTML(d){
  var title=l==="en"?d.en:d.ar, desc=l==="en"?d.end:d.ard;
  var alt=(l==="en"?"Ringtone image: ":"صورة نغمة: ")+title+" — "+desc;
  return '<article class="prompt-card ring-card'+(currentSlug===d.slug?" playing":"")+'" data-cat="'+d.cat+'" data-slug="'+d.slug+'">'+
-  '<figure class="prompt-media"><img src="/assets/ringtones/'+d.slug+'.jpg" alt="'+esc(alt)+'" loading="lazy" decoding="async" />'+
+  '<figure class="prompt-media"><img src="/assets/ringtones/'+d.slug+'.svg" alt="'+esc(alt)+'" loading="lazy" decoding="async" />'+
   '<span class="prompt-cat">'+esc(catLabel(d.cat))+'</span></figure>'+
   '<div class="prompt-body"><h3>'+esc(title)+'</h3><p class="prompt-desc">'+esc(desc)+'</p>'+
   '<p class="ring-meta">'+d.dur+" "+t.sec+" • MP3</p>"+
