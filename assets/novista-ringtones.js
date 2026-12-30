@@ -33,6 +33,7 @@ var currentSlug=null;
 function stopAudio(){audio.pause();audio.removeAttribute("src");audio.load();currentSlug=null;refreshButtons();}
 audio.addEventListener("ended",function(){currentSlug=null;refreshButtons();});
 
+var WEBP=["airport-call", "alarm-clock", "arcade", "balloons", "bamboo-path", "birthday", "church-bell", "desert-wind", "doorbell", "fireflies", "guitar-window", "hammock-palm", "hand-bells", "ice-cream", "ice-drops", "kalimba-coffee", "kitchen-timer", "kites", "lavender-sunset", "lighthouse", "marimba-breeze", "misty-lake", "moon-boat", "phone-box", "phone-ping", "piano-dawn", "popcorn", "rain-leaf", "reading-corner", "rubber-duck", "school-bell", "skateboard", "snow-cabin", "songbird", "spa-stones", "synth-neon", "thunder-field", "tongue-drum", "train-arrival", "violin-dusk", "waterfall-gorge", "xylophone"];
 var grid=document.getElementById("ringtone-grid");
 var pager=document.getElementById("ringtone-pagination");
 var filtersEl=document.getElementById("ringtone-filters");
@@ -56,7 +57,7 @@ function cardHTML(d){
  var title=l==="en"?d.en:d.ar, desc=l==="en"?d.end:d.ard;
  var alt=(l==="en"?"Ringtone image: ":"صورة نغمة: ")+title+" — "+desc;
  return '<article class="prompt-card ring-card'+(currentSlug===d.slug?" playing":"")+'" data-cat="'+d.cat+'" data-slug="'+d.slug+'">'+
-  '<figure class="prompt-media"><img src="/assets/ringtones/'+d.slug+'.svg" alt="'+esc(alt)+'" loading="lazy" decoding="async" />'+
+  '<figure class="prompt-media"><img src="'+(WEBP.indexOf(d.slug)>-1?"/assets/webp/assets-ringtones-"+d.slug+".svg":"/assets/ringtones/"+d.slug+".svg")+'" data-full="/assets/ringtones/'+d.slug+'.svg" alt="'+esc(alt)+'" loading="lazy" decoding="async" />'+
   '<span class="prompt-cat">'+esc(catLabel(d.cat))+'</span></figure>'+
   '<div class="prompt-body"><h3>'+esc(title)+'</h3><p class="prompt-desc">'+esc(desc)+'</p>'+
   '<p class="ring-meta">'+d.dur+" "+t.sec+" • MP3</p>"+

@@ -91,7 +91,7 @@
     if (!gallery.length) return;
     index = (i + gallery.length) % gallery.length;
     var el = gallery[index];
-    imgEl.src = el.currentSrc || el.src;
+    imgEl.src = el.getAttribute("data-full") || el.currentSrc || el.src;
     imgEl.alt = captionFor(el);
     capEl.textContent = captionFor(el);
     countEl.textContent = gallery.length > 1 ? "(" + (index + 1) + " / " + gallery.length + ")" : "";
