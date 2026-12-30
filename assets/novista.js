@@ -368,7 +368,7 @@
   function ensureFragment(view){
     if (FRAG_VIEWS.indexOf(view) === -1 || document.getElementById(view) || fragLoading[view]) return;
     fragLoading[view] = true;
-    fetch("/assets/views/" + view + ".html?v=20261230").then(function(r){ return r.text(); })
+    fetch("/assets/views/" + view + ".html?v=20261230b").then(function(r){ return r.text(); })
       .then(function(html){
         var main = document.querySelector("main");
         if (main && !document.getElementById(view)){
@@ -467,7 +467,7 @@
   function pageDigits(n){ return lang === "ar" ? String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }) : String(n); }
   function makePager(sectionId, gridId, pagerId, nounAr, nounEn, labelAr, labelEn, pageSize){
     var section = document.getElementById(sectionId);
-    if (!section) return function(){};
+    if (!section || !document.getElementById(gridId) || !document.getElementById(pagerId)) return function(){};
     var filterBtns = section.querySelectorAll(".filter-btn");
     /* Newest first: cards are authored oldest-to-newest, so reverse
        both the list and the DOM order; filtering keeps newest first. */
@@ -739,11 +739,12 @@
     el.textContent = fmtNum(val) + " " + nameOf(from) + " = " + fmtNum(result) + " " + nameOf(to);
   }
   ["unit-cat"].forEach(function(id){
-    document.getElementById(id).addEventListener("change", fillUnits);
+    var el=document.getElementById(id); if(el) el.addEventListener("change", fillUnits);
   });
   ["unit-val","unit-from","unit-to"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", convertUnits);
-    document.getElementById(id).addEventListener("change", convertUnits);
+    var el=document.getElementById(id); if(!el) return;
+    el.addEventListener("input", convertUnits);
+    el.addEventListener("change", convertUnits);
   });
   /* Discount + percentage */
   function calcDiscount(){
@@ -766,7 +767,7 @@
       : fmtNum(a) + (lang === "ar" ? " من " : " out of ") + fmtNum(b) + " = " + fmtNum(a / b * 100) + "%";
   }
   ["disc-price","disc-pct","pct-a","pct-b"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", calcDiscount);
+    var el=document.getElementById(id); if(el) el.addEventListener("input", calcDiscount);
   });
   /* Hijri / Gregorian */
   function hijriOf(date){
