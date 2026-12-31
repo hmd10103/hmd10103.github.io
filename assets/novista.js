@@ -226,9 +226,9 @@
       en:{t:"About NOVISTA App Studio",
       d:"About the independent NOVISTA studio and founder HMD: Android apps, games and tools in Arabic and English — FATIN, LAMSA, CASE FILE and ROWATI — and the studio vision."}},
     contact:{ar:{t:"تواصل مع نوفيستا | NOVISTA App Studio",
-      d:"تواصل مع استوديو نوفيستا عبر البريد b7oob@yahoo.com بخصوص فطين ولمسة وملف القضية ورواتي والبرومات، مع روابط صفحات الموقع وسياسات الخصوصية."},
+      d:"تواصل مع استوديو نوفيستا عبر البريد info@b7oob.com بخصوص فطين ولمسة وملف القضية ورواتي والبرومات، مع روابط صفحات الموقع وسياسات الخصوصية."},
       en:{t:"Contact NOVISTA App Studio",
-      d:"Contact NOVISTA App Studio by email at b7oob@yahoo.com about FATIN, LAMSA, CASE FILE, ROWATI and the AI prompts, with links to site pages and privacy policies."}},
+      d:"Contact NOVISTA App Studio by email at info@b7oob.com about FATIN, LAMSA, CASE FILE, ROWATI and the AI prompts, with links to site pages and privacy policies."}},
     prompts:{ar:{t:"برومات ذكاء اصطناعي جاهزة للنسخ | NOVISTA",
       d:"مكتبة برومات ذكاء اصطناعي أصلية من نوفيستا: ٨٢ برومتًا جاهزًا للنسخ للصور الشخصية والأنمي والمنتجات والشعارات والخلفيات والفيديو."},
       en:{t:"Ready-to-copy AI Prompts | NOVISTA",
@@ -615,7 +615,7 @@
         btn.textContent = I18N[lang].copied;
         setTimeout(function(){ btn.textContent = I18N[lang].copy; }, 1800);
       };
-      copyText("b7oob@yahoo.com", done);
+      copyText("info@b7oob.com", done);
     });
   }
 
@@ -1014,8 +1014,8 @@
   if(!form) return;
   var status=document.getElementById("cf-status"), btn=document.getElementById("cf-submit");
   var T={
-    ar:{sending:"جارٍ الإرسال…",ok:"تم إرسال رسالتك بنجاح، شكرًا لتواصلك ✓",err:"تعذّر الإرسال، حاول مرة أخرى أو راسلنا مباشرة على b7oob@yahoo.com",fill:"فضلًا املأ الاسم وبريدًا صحيحًا ورسالتك."},
-    en:{sending:"Sending…",ok:"Your message was sent successfully. Thank you ✓",err:"Sending failed. Please try again or email us directly at b7oob@yahoo.com",fill:"Please fill in your name, a valid email, and your message."}
+    ar:{sending:"جارٍ الإرسال…",ok:"تم إرسال رسالتك بنجاح، شكرًا لتواصلك ✓",err:"تعذّر الإرسال، حاول مرة أخرى أو راسلنا مباشرة على info@b7oob.com",fill:"فضلًا املأ الاسم وبريدًا صحيحًا ورسالتك."},
+    en:{sending:"Sending…",ok:"Your message was sent successfully. Thank you ✓",err:"Sending failed. Please try again or email us directly at info@b7oob.com",fill:"Please fill in your name, a valid email, and your message."}
   };
   function lang(){return document.documentElement.lang==="en"?"en":"ar";}
   form.addEventListener("submit",function(ev){
