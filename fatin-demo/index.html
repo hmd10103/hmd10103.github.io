@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>فطين — نسخة تجريبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#efeaff; --bg2:#e2d6ff; --card:#ffffff; --card2:#f6f1ff;
+    --ink:#241145; --muted:#6d5f8f; --line:#e3d8fb;
+    --violet:#6d28d9; --violet2:#8b5cf6; --gold:#f59e0b; --teal:#0d9488;
+    --pink:#db2777; --blue:#2563eb;
+    --good:#15803d; --good-bg:#dcfce7; --bad:#dc2626; --bad-bg:#fee2e2;
+    --shadow:0 24px 60px rgba(76,29,149,.20);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#150a2e; --bg2:#1e0f42; --card:#22124a; --card2:#2a1760;
+      --ink:#f4efff; --muted:#b9a8e0; --line:#3b2575;
+      --violet:#8b5cf6; --violet2:#a78bfa; --gold:#fbbf24; --teal:#2dd4bf;
+      --pink:#f472b6; --blue:#60a5fa;
+      --good:#4ade80; --good-bg:#14532d; --bad:#f87171; --bad-bg:#7f1d1d;
+      --shadow:0 24px 60px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100dvh; color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    background:
+      radial-gradient(700px 420px at 85% -5%, color-mix(in srgb, var(--violet2) 32%, transparent), transparent 65%),
+      radial-gradient(600px 400px at 5% 105%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 65%),
+      linear-gradient(160deg,var(--bg),var(--bg2));
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 44px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .hidden{display:none!important}
+
+  /* ---------- home ---------- */
+  .hero{text-align:center;padding:16px 6px 4px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1.5px solid var(--line);color:var(--muted);
+    font-size:13px;font-weight:600;border-radius:999px;padding:6px 14px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  h1{
+    font-family:"Cairo",sans-serif;font-weight:900;line-height:1.05;
+    font-size:clamp(56px,15vw,86px);margin:10px 0 2px;
+    background:linear-gradient(120deg,var(--violet),var(--pink) 60%,var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{font-size:18px;color:var(--muted);margin:0;font-weight:500}
+  .how{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:20px 0 2px}
+  .how span{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:8px 13px;font-size:13.5px;font-weight:600;color:var(--ink);
+  }
+  .how b{color:var(--violet)}
+  .pick{font-family:"Cairo",sans-serif;font-weight:800;font-size:20px;margin:26px 2px 12px}
+  .pick small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;font-size:13.5px;color:var(--muted);margin-top:2px}
+
+  .diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .diff{
+    background:var(--card);border:2px solid var(--line);border-radius:18px;
+    padding:13px 8px;color:var(--ink);text-align:center;
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .diff:hover{transform:translateY(-2px);border-color:var(--violet2)}
+  .diff .dname{font-family:"Cairo",sans-serif;font-weight:900;font-size:18px;display:block}
+  .diff .ddesc{font-size:12.5px;color:var(--muted);font-weight:500;display:block;margin-top:2px;line-height:1.5}
+  .diff[aria-pressed="true"]{
+    border-color:var(--gold);background:var(--card2);
+    box-shadow:0 10px 26px rgba(245,158,11,.22);
+  }
+  .diff[aria-pressed="true"] .dname{color:var(--violet)}
+
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cat{
+    text-align:right;background:var(--card);border:2px solid var(--line);
+    border-radius:20px;padding:17px 16px;color:var(--ink);
+    display:flex;flex-direction:column;gap:9px;align-items:flex-start;
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .cat:hover{transform:translateY(-3px);border-color:var(--violet2)}
+  .cat:active{transform:scale(.98)}
+  .cat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}
+  .cat .ic svg{width:28px;height:28px}
+  .cat .name{font-family:"Cairo",sans-serif;font-weight:800;font-size:19px;line-height:1.2}
+  .cat .sub{font-size:13px;color:var(--muted);font-weight:500}
+  .mix{
+    margin-top:12px;width:100%;border:none;border-radius:20px;padding:18px;
+    background:linear-gradient(120deg,var(--violet),var(--pink));
+    color:#fff;display:flex;align-items:center;gap:14px;text-align:right;
+    box-shadow:var(--shadow);transition:transform .15s ease;
+  }
+  .mix:hover{transform:translateY(-2px)}
+  .mix:active{transform:scale(.99)}
+  .mix .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+  .mix .ic svg{width:28px;height:28px}
+  .mix .name{font-family:"Cairo",sans-serif;font-weight:900;font-size:21px;line-height:1.2}
+  .mix .sub{font-size:14px;opacity:.92}
+  .note{text-align:center;color:var(--muted);font-size:13.5px;margin:24px 8px 0;line-height:1.8}
+
+  /* ---------- game ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .chip{
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-weight:700;font-size:15px;display:inline-flex;gap:7px;align-items:center;
+  }
+  .chip svg{width:17px;height:17px;color:var(--gold)}
+  .hearts{display:inline-flex;gap:3px}
+  .hearts svg{width:20px;height:20px;color:var(--pink)}
+  .hearts svg.off{color:var(--line)}
+  .quit{background:none;border:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 6px;min-height:40px}
+  .progress{height:10px;background:var(--card2);border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--violet2));transition:width .4s ease}
+  .qcard{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 20px;box-shadow:var(--shadow)}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .qcat{font-size:13px;font-weight:700;color:var(--violet);background:var(--card2);border-radius:999px;padding:4px 12px}
+  .dtag{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px;border:1.5px solid var(--line);color:var(--muted)}
+  .dtag.d1{color:var(--teal);border-color:var(--teal)}
+  .dtag.d2{color:var(--gold);border-color:var(--gold)}
+  .dtag.d3{color:var(--pink);border-color:var(--pink)}
+  .streak{
+    display:none;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--pink);
+    background:var(--card2);border-radius:999px;padding:4px 11px;
+  }
+  .streak.show{display:inline-flex}
+  .streak svg{width:15px;height:15px}
+  .question{font-family:"Cairo",sans-serif;font-weight:800;font-size:clamp(22px,5.6vw,28px);line-height:1.45;margin:6px 0 20px}
+  .answers{display:grid;gap:11px}
+  .ans{
+    display:flex;align-items:center;gap:12px;text-align:right;width:100%;
+    background:var(--card2);border:2px solid var(--line);border-radius:16px;
+    padding:14px 16px;font-size:17px;font-weight:600;color:var(--ink);
+    transition:border-color .12s ease,background .12s ease,transform .12s ease;
+  }
+  .ans:hover:not(:disabled){border-color:var(--violet2);transform:translateY(-1px)}
+  .ans .letter{
+    flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:var(--card);border:1.5px solid var(--line);
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:15px;color:var(--violet);
+  }
+  .ans:disabled{cursor:default;opacity:.85}
+  .ans.correct{background:var(--good-bg);border-color:var(--good);opacity:1}
+  .ans.correct .letter{background:var(--good);border-color:var(--good);color:#fff}
+  .ans.wrong{background:var(--bad-bg);border-color:var(--bad);opacity:1}
+  .ans.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+  .ans.gone{opacity:.25;text-decoration:line-through}
+  .feedback{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.7;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--good-bg)}
+  .feedback.no{background:var(--bad-bg)}
+  .feedback.skip{background:var(--card2)}
+  .feedback b{font-family:"Cairo",sans-serif}
+  .next{
+    margin-top:16px;width:100%;border:none;border-radius:16px;padding:15px;
+    background:linear-gradient(120deg,var(--violet),var(--violet2));color:#fff;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:18px;display:none;
+  }
+  .next.show{display:block}
+  .lifelines{display:flex;gap:10px;margin-top:14px}
+  .life{
+    flex:1;background:var(--card);border:2px dashed var(--line);border-radius:16px;
+    padding:11px 6px;font-weight:700;font-size:14.5px;color:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .life svg{width:18px;height:18px;color:var(--gold);flex:none}
+  .life:disabled{opacity:.35;cursor:default;text-decoration:line-through}
+
+  /* ---------- results ---------- */
+  .result{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:32px 22px;box-shadow:var(--shadow)}
+  .result .head{text-align:center}
+  .trophy{width:92px;height:92px;margin:0 auto 8px;border-radius:28px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--gold),var(--pink))}
+  .trophy svg{width:50px;height:50px}
+  .result h2{font-family:"Cairo",sans-serif;font-weight:900;font-size:32px;margin:8px 0 4px}
+  .rank{
+    display:inline-block;font-family:"Cairo",sans-serif;font-weight:800;font-size:15px;color:var(--violet);
+    background:var(--card2);border:1.5px solid var(--line);border-radius:999px;padding:5px 16px;margin:4px 0 10px;
+  }
+  .result .verdict{color:var(--muted);font-size:16.5px;margin:0 0 20px;line-height:1.7}
+  .stars{display:flex;justify-content:center;gap:6px;margin-bottom:20px}
+  .stars svg{width:34px;height:34px;color:var(--line)}
+  .stars svg.on{color:var(--gold)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+  .stat{background:var(--card2);border:1.5px solid var(--line);border-radius:18px;padding:14px 4px;text-align:center}
+  .stat .v{font-family:"Cairo",sans-serif;font-weight:900;font-size:24px;line-height:1.1}
+  .stat .k{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+  .again{
+    width:100%;border:none;border-radius:16px;padding:16px;color:#fff;
+    background:linear-gradient(120deg,var(--violet),var(--pink));
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:19px;
+  }
+  .home-btn{
+    width:100%;margin-top:11px;border:2px solid var(--line);border-radius:16px;padding:14px;
+    background:var(--card);color:var(--ink);font-family:"Cairo",sans-serif;font-weight:800;font-size:17px;
+  }
+  .review{margin-top:28px}
+  .review h3{font-family:"Cairo",sans-serif;font-weight:800;font-size:19px;margin:0 2px 12px}
+  .rev-item{
+    display:flex;gap:12px;align-items:flex-start;background:var(--card2);
+    border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;
+  }
+  .rev-mark{
+    flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;margin-top:2px;
+  }
+  .rev-mark svg{width:17px;height:17px}
+  .rev-mark.ok{background:var(--good)}
+  .rev-mark.no{background:var(--bad)}
+  .rev-mark.skip{background:var(--muted)}
+  .rev-q{font-weight:700;font-size:15.5px;line-height:1.6}
+  .rev-a{font-size:14px;color:var(--muted);line-height:1.7;margin-top:2px}
+  .rev-a b{color:var(--ink)}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+  .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110dvh) rotate(720deg)}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+  }
+  @media (max-width:520px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .life{font-size:13.5px}
+  }
+  @media (max-width:380px){
+    .cats{grid-template-columns:1fr}
+    .diffs{gap:8px}
+    .diff .dname{font-size:16px}
+    .lifelines{flex-wrap:wrap}
+    .life{flex:1 1 30%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ======= HOME ======= -->
+  <section id="home">
+    <div class="hero">
+      <span class="badge"><span class="dot"></span> نسخة تجريبية للعب من المتصفح</span>
+      <h1>فطين</h1>
+      <p class="tagline">ألغاز وأسئلة ذكاء في عدة تصنيفات… كم سؤال تقدر تجاوب صح؟</p>
+      <div class="how">
+        <span><b>بدون وقت</b> — خذ وقتك في التفكير</span>
+        <span><b>٣</b> قلوب</span>
+        <span>وسائل مساعدة في كل جولة</span>
+        <span>نقاط أكثر للأسئلة الأصعب</span>
+      </div>
+    </div>
+
+    <p class="pick">اختر مستوى الصعوبة<small>المستوى يغيّر صعوبة الأسئلة ونقاطها</small></p>
+    <div class="diffs" id="diffs" role="group" aria-label="مستوى الصعوبة"></div>
+
+    <p class="pick">اختر تصنيفًا وابدأ</p>
+    <div class="cats" id="cats"></div>
+
+    <button class="mix" id="mixBtn" type="button">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+      </span>
+      <span>
+        <span class="name">التحدي المختلط</span><br>
+        <span class="sub">جولة متنوعة من عدة تصنيفات، وتتصاعد صعوبتها</span>
+      </span>
+    </button>
+
+    <p class="note">هذه نسخة تجريبية تعمل من المتصفح بأسئلة خاصة بها للتجربة فقط،<br>والتجربة الكاملة بتصنيفاتها ومزاياها موجودة في تطبيق فطين.</p>
+  </section>
+
+  <!-- ======= GAME ======= -->
+  <section id="game" class="hidden" aria-label="اللعبة">
+    <div class="topbar">
+      <span class="chip" aria-label="النقاط">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <span id="score">٠</span>
+      </span>
+      <span class="hearts" id="hearts" aria-label="القلوب المتبقية"></span>
+      <button class="quit" id="quitBtn" type="button">إنهاء ✕</button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="qcat" id="qCat"></span>
+        <span class="dtag" id="qDiff"></span>
+        <span class="streak" id="streakChip">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>
+          <span id="streakTxt"></span>
+        </span>
+      </div>
+      <p class="question" id="question"></p>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="next" id="nextBtn" type="button">السؤال التالي ←</button>
+    </div>
+
+    <div class="lifelines">
+      <button class="life" id="fiftyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+        حذف إجابتين
+      </button>
+      <button class="life" id="skipBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+        تخطي السؤال
+      </button>
+    </div>
+  </section>
+
+  <!-- ======= RESULTS ======= -->
+  <section id="results" class="hidden" aria-label="النتيجة">
+    <div class="result">
+      <div class="head">
+        <div class="trophy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1"/><path d="M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
+        </div>
+        <h2 id="resTitle"></h2>
+        <span class="rank" id="resRank"></span>
+        <p class="verdict" id="resVerdict"></p>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="stScore">٠</div><div class="k">نقطة</div></div>
+        <div class="stat"><div class="v" id="stCorrect">٠</div><div class="k">إجابة صحيحة</div></div>
+        <div class="stat"><div class="v" id="stAcc">٠٪</div><div class="k">الدقة</div></div>
+        <div class="stat"><div class="v" id="stStreak">٠</div><div class="k">أطول سلسلة</div></div>
+      </div>
+      <button class="again" id="againBtn" type="button">العب مرة ثانية</button>
+      <button class="home-btn" id="homeBtn" type="button">اختر تصنيفًا آخر</button>
+      <div class="review">
+        <h3>مراجعة إجاباتك</h3>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ICONS = {
+    bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>',
+    globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>',
+    flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7"/><path d="M7 15h10"/></svg>',
+    trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1"/><path d="M17 6h3a2 2 0 0 1-2 4h-1"/></svg>',
+    landmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-9"/><path d="M9.5 21v-9"/><path d="M14.5 21v-9"/><path d="M19 21v-9"/><path d="m2 12 10-8 10 8z"/></svg>',
+    book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    cpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+    leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-10 1 8-1 14-5 17z"/><path d="M4 21c4-6 8-10 12-12"/></svg>'
+  };
+  var CATS = [
+    { id:"general",  name:"معلومات عامة",  sub:"من كل بحرٍ قطرة",        color:"linear-gradient(140deg,#f59e0b,#db2777)", icon:"bulb" },
+    { id:"geo",      name:"جغرافيا",       sub:"دول وعواصم ومعالم",      color:"linear-gradient(140deg,#0d9488,#2563eb)", icon:"globe" },
+    { id:"science",  name:"علوم",          sub:"فضاء وطبيعة واكتشافات",  color:"linear-gradient(140deg,#6d28d9,#2563eb)", icon:"flask" },
+    { id:"sport",    name:"رياضة",         sub:"بطولات وأرقام قياسية",   color:"linear-gradient(140deg,#db2777,#6d28d9)", icon:"trophy" },
+    { id:"history",  name:"تاريخ",         sub:"حضارات وأحداث خالدة",    color:"linear-gradient(140deg,#b45309,#6d28d9)", icon:"landmark" },
+    { id:"language", name:"لغة وأدب",      sub:"كلمات وشعراء وروايات",   color:"linear-gradient(140deg,#0d9488,#db2777)", icon:"book" },
+    { id:"tech",     name:"تقنية",         sub:"حواسيب وإنترنت واختراعات", color:"linear-gradient(140deg,#2563eb,#0d9488)", icon:"cpu" },
+    { id:"nature",   name:"طبيعة وحيوانات", sub:"كائنات وبيئات مدهشة",   color:"linear-gradient(140deg,#15803d,#f59e0b)", icon:"leaf" }
+  ];
+  var DIFFS = [
+    { id:"easy",   name:"سهل",   desc:"أسئلة أخف للبداية",      cat:[4,3,1], mix:[6,4,2] },
+    { id:"medium", name:"متوسط", desc:"توازن في الصعوبة",       cat:[2,4,2], mix:[3,6,3] },
+    { id:"hard",   name:"صعب",   desc:"أسئلة أصعب ونقاط أعلى",  cat:[1,3,4], mix:[2,4,6] }
+  ];
+  var DLABEL = {1:"سهل", 2:"متوسط", 3:"صعب"};
+  var DBASE  = {1:80, 2:100, 3:150};
+
+  /* Demo questions written specifically for this browser trial only.
+     d = difficulty (1 easy, 2 medium, 3 hard), c = index of correct answer. */
+  function Q(d,q,a,c,why){ return {d:d,q:q,a:a,c:c,why:why}; }
+  var BANK = {
+    general:[
+      Q(1,"كم عدد أيام السنة الكبيسة؟",["٣٦٥","٣٦٦","٣٦٤","٣٦٠"],1,"السنة الكبيسة تأتي كل أربع سنوات تقريبًا ويُضاف فيها يوم ٢٩ فبراير."),
+      Q(1,"كم عدد ألوان قوس قزح؟",["٥","٦","٧","٨"],2,"ألوانه سبعة: أحمر وبرتقالي وأصفر وأخضر وأزرق ونيلي وبنفسجي."),
+      Q(1,"ما عملة اليابان؟",["اليوان","الوون","الروبية","الين"],3,"عملة اليابان هي الين، ورمزها ¥."),
+      Q(1,"كم شهرًا في السنة الميلادية؟",["١٠","١١","١٢","١٣"],2,"السنة الميلادية اثنا عشر شهرًا، من يناير إلى ديسمبر."),
+      Q(2,"ما أكبر محيطات العالم؟",["الأطلسي","الهندي","الهادئ","المتجمد الشمالي"],2,"المحيط الهادئ يغطي نحو ثلث سطح الأرض."),
+      Q(2,"كم دقيقة في ساعتين ونصف؟",["١٢٠","١٤٠","١٥٠","١٨٠"],2,"ساعتان = ١٢٠ دقيقة، ونصف ساعة = ٣٠، والمجموع ١٥٠."),
+      Q(2,"ما أصغر قارات العالم مساحةً؟",["أوروبا","أوقيانوسيا","أمريكا الجنوبية","أفريقيا"],1,"أوقيانوسيا، التي تضم أستراليا وجزر المحيط الهادئ، هي الأصغر مساحةً."),
+      Q(2,"ما أطول عظمة في جسم الإنسان؟",["عظمة العضد","عظمة الفخذ","عظمة الساق","عظمة الترقوة"],1,"عظمة الفخذ أطول عظام الجسم وأقواها."),
+      Q(3,"كم عدد أسنان الإنسان البالغ عادةً مع ضروس العقل؟",["٢٨","٣٠","٣٢","٣٤"],2,"للبالغ عادةً ٣٢ سنًا تشمل أربعة ضروس عقل."),
+      Q(3,"أي عنصر كيميائي رمزه Au؟",["الفضة","النحاس","الذهب","الحديد"],2,"الرمز Au مأخوذ من الاسم اللاتيني للذهب Aurum."),
+      Q(3,"في أي عام هبط الإنسان أول مرة على سطح القمر؟",["١٩٥٩","١٩٦٥","١٩٦٩","١٩٧٥"],2,"هبطت مركبة أبولو ١١ على القمر في يوليو ١٩٦٩."),
+      Q(3,"ما أصغر دولة عربية مساحةً؟",["قطر","لبنان","البحرين","الكويت"],2,"البحرين أرخبيل صغير في الخليج العربي، وهي الأصغر مساحةً بين الدول العربية.")
+    ],
+    geo:[
+      Q(1,"ما عاصمة المملكة العربية السعودية؟",["جدة","الرياض","مكة المكرمة","الدمام"],1,"الرياض هي العاصمة وأكبر مدن المملكة."),
+      Q(1,"ما أكبر دولة في العالم مساحةً؟",["كندا","الصين","أمريكا","روسيا"],3,"روسيا أكبر دول العالم وتمتد عبر قارتين: أوروبا وآسيا."),
+      Q(1,"ما البحر الواقع بين السعودية ومصر؟",["البحر الأحمر","البحر المتوسط","بحر العرب","الخليج العربي"],0,"البحر الأحمر يفصل بين شبه الجزيرة العربية وشمال أفريقيا."),
+      Q(1,"ما عاصمة فرنسا؟",["لندن","روما","باريس","مدريد"],2,"باريس عاصمة فرنسا ويمر بها نهر السين."),
+      Q(2,"ما عاصمة أستراليا؟",["سيدني","كانبرا","ملبورن","بيرث"],1,"كانبرا هي العاصمة، أما سيدني فهي أكبر مدينة."),
+      Q(2,"في أي سلسلة جبال يقع جبل إفرست؟",["الألب","الأنديز","الهيمالايا","الأطلس"],2,"إفرست أعلى قمة في العالم ويقع في جبال الهيمالايا."),
+      Q(2,"ما أكبر صحراء حارة في العالم؟",["صحراء الربع الخالي","الصحراء الكبرى","صحراء غوبي","صحراء كالاهاري"],1,"الصحراء الكبرى في شمال أفريقيا أكبر صحراء حارة على الأرض."),
+      Q(2,"في أي قارة تقع صحراء أتاكاما؟",["أفريقيا","آسيا","أمريكا الجنوبية","أستراليا"],2,"أتاكاما في تشيلي بأمريكا الجنوبية، وتُعد من أكثر صحاري العالم جفافًا."),
+      Q(3,"ما أطول نهر في العالم؟",["الأمازون","النيل","اليانغتسي","المسيسيبي"],1,"يُعد النيل أطول أنهار العالم بطول يقارب ٦٦٥٠ كيلومترًا."),
+      Q(3,"ما أصغر دولة في العالم؟",["موناكو","الفاتيكان","سان مارينو","ليختنشتاين"],1,"الفاتيكان داخل روما هي أصغر دولة معترف بها في العالم."),
+      Q(3,"أي دولة تضم أكبر عدد من البحيرات الطبيعية؟",["روسيا","كندا","فنلندا","البرازيل"],1,"تضم كندا مئات آلاف البحيرات، أكثر من أي دولة أخرى."),
+      Q(3,"ما عاصمة كازاخستان؟",["ألماتي","أستانا","بيشكيك","طشقند"],1,"أستانا هي العاصمة، أما ألماتي فهي أكبر مدينة وعاصمة سابقة.")
+    ],
+    science:[
+      Q(1,"ما الرمز الكيميائي للماء؟",["CO2","O2","H2O","NaCl"],2,"جزيء الماء يتكون من ذرتي هيدروجين وذرة أكسجين."),
+      Q(1,"ما أقرب كوكب إلى الشمس؟",["الزهرة","عطارد","المريخ","الأرض"],1,"عطارد أقرب الكواكب إلى الشمس وأصغرها أيضًا."),
+      Q(1,"ما الغاز الذي نحتاجه للتنفس؟",["النيتروجين","ثاني أكسيد الكربون","الأكسجين","الهيدروجين"],2,"نستنشق الأكسجين ونزفر ثاني أكسيد الكربون."),
+      Q(1,"من أين يأتي ضوء القمر؟",["يضيء بنفسه","يعكس ضوء الشمس","يعكس ضوء الأرض","من النجوم حوله"],1,"القمر لا يضيء بنفسه، بل يعكس ضوء الشمس الساقط عليه."),
+      Q(2,"ما وحدة قياس القوة؟",["الجول","النيوتن","الواط","الفولت"],1,"تُقاس القوة بالنيوتن نسبةً إلى العالم إسحاق نيوتن."),
+      Q(2,"كم عدد عظام جسم الإنسان البالغ؟",["١٨٦","٢٠٦","٢٢٦","٢٥٦"],1,"يولد الإنسان بنحو ٣٠٠ عظمة تلتحم حتى تصبح ٢٠٦ عند البلوغ."),
+      Q(2,"ما الكوكب الملقب بالكوكب الأحمر؟",["الزهرة","المشتري","المريخ","زحل"],2,"يبدو المريخ أحمر بسبب أكسيد الحديد على سطحه."),
+      Q(2,"ما درجة غليان الماء عند سطح البحر؟",["٩٠°","٩٥°","١٠٠°","١١٠°"],2,"يغلي الماء عند ١٠٠ درجة مئوية عند مستوى سطح البحر."),
+      Q(3,"ما سرعة الضوء تقريبًا في الفراغ؟",["٣٠ ألف كم/ث","١٥٠ ألف كم/ث","٣٠٠ ألف كم/ث","٤٥٠ ألف كم/ث"],2,"يسير الضوء في الفراغ بسرعة تقارب ٣٠٠ ألف كيلومتر في الثانية."),
+      Q(3,"أي جسيم دون ذري يحمل شحنة سالبة؟",["البروتون","النيوترون","الإلكترون","الفوتون"],2,"الإلكترون سالب الشحنة، والبروتون موجب، والنيوترون متعادل."),
+      Q(3,"ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟",["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الأرجون"],1,"يشكل النيتروجين نحو ٧٨٪ من الغلاف الجوي."),
+      Q(3,"ما العنصر الأكثر وفرة في الكون؟",["الأكسجين","الكربون","الهيدروجين","الهيليوم"],2,"الهيدروجين أبسط العناصر وأكثرها وفرة في الكون.")
+    ],
+    sport:[
+      Q(1,"كم لاعبًا من كل فريق داخل الملعب في كرة القدم؟",["٩","١٠","١١","١٢"],2,"يلعب كل فريق بأحد عشر لاعبًا منهم حارس المرمى."),
+      Q(1,"كل كم سنة تُقام بطولة كأس العالم لكرة القدم؟",["سنتين","٣ سنوات","٤ سنوات","٥ سنوات"],2,"تُقام كأس العالم كل أربع سنوات."),
+      Q(1,"كم عدد الحلقات في شعار الألعاب الأولمبية؟",["٤","٥","٦","٧"],1,"الحلقات الخمس ترمز إلى قارات العالم المأهولة."),
+      Q(1,"في أي رياضة يُستخدم مضرب وكرة صفراء صغيرة؟",["الاسكواش","التنس","تنس الطاولة","الريشة الطائرة"],1,"كرة التنس صفراء عادةً ليَسهُل تتبعها في الملعب."),
+      Q(2,"كم يبلغ طول سباق الماراثون تقريبًا؟",["٢٦ كم","٣٢ كم","٤٢ كم","٥٠ كم"],2,"طول الماراثون الرسمي ٤٢٫١٩٥ كيلومتر."),
+      Q(2,"في أي رياضة يُستخدم مصطلح «الضربة القاضية»؟",["الجودو","الملاكمة","المبارزة","رفع الأثقال"],1,"الضربة القاضية في الملاكمة تُنهي النزال قبل انتهاء جولاته."),
+      Q(2,"كم عدد أشواط مباراة كرة السلة؟",["شوطان","٣ أشواط","٤ أشواط","٥ أشواط"],2,"تُلعب مباراة كرة السلة على أربعة أشواط."),
+      Q(2,"كم دقيقة مدة مباراة كرة القدم الأصلية؟",["٨٠","٩٠","١٠٠","١٢٠"],1,"مدة المباراة ٩٠ دقيقة على شوطين، دون الوقت بدل الضائع."),
+      Q(3,"في أي مدينة أُقيمت أول ألعاب أولمبية حديثة عام ١٨٩٦؟",["روما","باريس","أثينا","لندن"],2,"أُقيمت أول أولمبياد حديثة في أثينا باليونان مهد الألعاب القديمة."),
+      Q(3,"أي منتخب فاز بكأس العالم لكرة القدم أكبر عدد من المرات؟",["ألمانيا","الأرجنتين","إيطاليا","البرازيل"],3,"فازت البرازيل بكأس العالم خمس مرات، أكثر من أي منتخب آخر."),
+      Q(3,"أي بلد فاز بأول كأس عالم عام ١٩٣٠؟",["البرازيل","الأرجنتين","إيطاليا","الأوروغواي"],3,"استضافت الأوروغواي أول كأس عالم وفازت بها."),
+      Q(3,"كم عدد لاعبي فريق الكرة الطائرة داخل الملعب؟",["٥","٦","٧","٨"],1,"يلعب كل فريق بستة لاعبين في الكرة الطائرة.")
+    ],
+    history:[
+      Q(1,"في أي بلد تقع أهرامات الجيزة الشهيرة؟",["العراق","مصر","المكسيك","السودان"],1,"بنى المصريون القدماء أهرامات الجيزة قبل آلاف السنين."),
+      Q(1,"من أول الخلفاء الراشدين؟",["عمر بن الخطاب","عثمان بن عفان","أبو بكر الصديق","علي بن أبي طالب"],2,"تولى أبو بكر الصديق الخلافة بعد وفاة النبي ﷺ."),
+      Q(1,"أي حضارة بنت مدرج الكولوسيوم في روما؟",["اليونانية","الرومانية","الفارسية","البيزنطية"],1,"بنى الرومان الكولوسيوم في القرن الأول الميلادي."),
+      Q(1,"في أي منطقة قامت حضارة المايا؟",["أمريكا الوسطى","شمال أوروبا","شرق آسيا","جنوب أفريقيا"],0,"قامت حضارة المايا في أمريكا الوسطى، في المكسيك وغواتيمالا حاليًا."),
+      Q(2,"من القائد المسلم الذي قاد فتح الأندلس؟",["عقبة بن نافع","طارق بن زياد","عمرو بن العاص","صلاح الدين الأيوبي"],1,"عبر طارق بن زياد المضيق عام ٧١١م وبدأ فتح الأندلس."),
+      Q(2,"في أي عام انتهت الحرب العالمية الثانية؟",["١٩٤٣","١٩٤٤","١٩٤٥","١٩٤٧"],2,"انتهت الحرب العالمية الثانية عام ١٩٤٥."),
+      Q(2,"من الخليفة العباسي الذي أسس مدينة بغداد؟",["هارون الرشيد","أبو جعفر المنصور","المأمون","المعتصم"],1,"أسس أبو جعفر المنصور بغداد عام ٧٦٢م واتخذها عاصمة."),
+      Q(2,"متى قامت الدولة السعودية الأولى في الدرعية؟",["١٧٢٧م","١٨١٨م","١٩٠٢م","١٩٣٢م"],0,"قامت الدولة السعودية الأولى عام ١٧٢٧م على يد الإمام محمد بن سعود."),
+      Q(3,"من مؤسس الدولة الأموية؟",["يزيد بن معاوية","معاوية بن أبي سفيان","عبد الملك بن مروان","عمر بن عبد العزيز"],1,"أسس معاوية بن أبي سفيان الدولة الأموية واتخذ دمشق عاصمة لها."),
+      Q(3,"ما أقدم حضارات بلاد الرافدين التي عرفت الكتابة؟",["الآشوريون","البابليون","السومريون","الفرس"],2,"اخترع السومريون الكتابة المسمارية، من أقدم أنظمة الكتابة في العالم."),
+      Q(3,"في أي عام فتح العثمانيون القسطنطينية؟",["١٢٥٨م","١٤٥٣م","١٥١٧م","١٦٨٣م"],1,"فتح السلطان محمد الفاتح القسطنطينية عام ١٤٥٣م."),
+      Q(3,"من العالم المسلم الملقب بأبي الجبر؟",["ابن الهيثم","الخوارزمي","الرازي","البيروني"],1,"وضع محمد بن موسى الخوارزمي أسس علم الجبر، ومن اسمه جاءت كلمة «الخوارزمية».")
+    ],
+    language:[
+      Q(1,"ما جمع كلمة «كتاب»؟",["كتابات","كتب","أكتبة","كاتبون"],1,"جمع كتاب: كُتُب."),
+      Q(1,"ما ضد كلمة «شجاع»؟",["قوي","جبان","كريم","صبور"],1,"ضد الشجاع: الجبان."),
+      Q(1,"كم عدد حروف اللغة العربية؟",["٢٦","٢٧","٢٨","٢٩"],2,"حروف العربية ثمانية وعشرون حرفًا."),
+      Q(1,"ما مرادف كلمة «سعيد»؟",["حزين","مسرور","متعب","غاضب"],1,"السعيد والمسرور والفرح كلمات متقاربة المعنى."),
+      Q(2,"من الشاعر الملقب بأمير الشعراء؟",["حافظ إبراهيم","أحمد شوقي","نزار قباني","محمود درويش"],1,"لُقّب أحمد شوقي بأمير الشعراء في عصره."),
+      Q(2,"من مؤلف رواية «موسم الهجرة إلى الشمال»؟",["نجيب محفوظ","الطيب صالح","غسان كنفاني","جبران خليل جبران"],1,"الرواية للكاتب السوداني الطيب صالح، وهي من أشهر الروايات العربية."),
+      Q(2,"أي كلمة من هذه تعني «الأسد»؟",["الذئب","الليث","الثعلب","النمر"],1,"الليث من أسماء الأسد في العربية."),
+      Q(2,"ما اسم الشاعر الملقب بالمتنبي؟",["أبو تمام","أبو الطيب أحمد بن الحسين","البحتري","أبو نواس"],1,"المتنبي هو أبو الطيب أحمد بن الحسين، من أعظم شعراء العربية."),
+      Q(3,"من صاحب المعلقة التي مطلعها «قفا نبكِ من ذكرى حبيبٍ ومنزلِ»؟",["عنترة بن شداد","زهير بن أبي سلمى","امرؤ القيس","طرفة بن العبد"],2,"هذه معلقة امرئ القيس، أشهر معلقات الشعر الجاهلي."),
+      Q(3,"ما معنى كلمة «اليراع»؟",["السيف","القلم","الدرع","الرمح"],1,"اليراع هو القلم الذي يُكتب به."),
+      Q(3,"من مؤلف كتاب «الأغاني»؟",["الجاحظ","أبو الفرج الأصفهاني","ابن خلدون","ابن قتيبة"],1,"كتاب الأغاني موسوعة أدبية وتاريخية لأبي الفرج الأصفهاني."),
+      Q(3,"ما جمع كلمة «عندليب»؟",["عندليبون","عنادل","عندل","عناديب"],1,"جمع عندليب: عنادل.")
+    ],
+    tech:[
+      Q(1,"أي جهاز يُستخدم أساسًا لإدخال النصوص إلى الحاسوب؟",["الشاشة","لوحة المفاتيح","الطابعة","السماعة"],1,"لوحة المفاتيح هي وسيلة إدخال النصوص الأساسية."),
+      Q(1,"ما اللغة الأساسية لبناء هيكل صفحات الويب؟",["HTML","Python","Java","SQL"],0,"لغة HTML تبني هيكل صفحة الويب وعناصرها."),
+      Q(1,"ما نظام تشغيل هواتف آيفون؟",["أندرويد","iOS","ويندوز","لينكس"],1,"تعمل هواتف آيفون بنظام iOS من شركة آبل."),
+      Q(1,"ماذا تعني الشبكة العنكبوتية العالمية WWW؟",["برنامج محادثة","نظام صفحات مترابطة على الإنترنت","نوع من الحواسيب","شبكة هواتف"],1,"الويب نظام من الصفحات والمواقع المترابطة عبر الإنترنت."),
+      Q(2,"من شارك في تأسيس شركة مايكروسوفت؟",["ستيف جوبز","بيل غيتس","إيلون ماسك","جيف بيزوس"],1,"أسس بيل غيتس وبول ألين مايكروسوفت عام ١٩٧٥."),
+      Q(2,"أي وحدة تخزين هي الأكبر؟",["ميغابايت","غيغابايت","تيرابايت","كيلوبايت"],2,"التيرابايت أكبر من الغيغابايت، ويساوي نحو ألف غيغابايت."),
+      Q(2,"ماذا تعني CPU في الحاسوب؟",["ذاكرة التخزين","وحدة المعالجة المركزية","بطاقة الرسوميات","مزود الطاقة"],1,"وحدة المعالجة المركزية هي «عقل» الحاسوب الذي ينفذ العمليات."),
+      Q(2,"ماذا تعني RAM؟",["ذاكرة الوصول العشوائي","القرص الصلب","الشاشة","بطاقة الشبكة"],0,"ذاكرة الوصول العشوائي ذاكرة مؤقتة سريعة تعمل أثناء تشغيل الجهاز."),
+      Q(3,"في أي عام أُطلق أول هاتف آيفون؟",["٢٠٠٥","٢٠٠٧","٢٠٠٩","٢٠١١"],1,"أُطلق أول آيفون عام ٢٠٠٧ وغيّر عالم الهواتف الذكية."),
+      Q(3,"ما البروتوكول الآمن لنقل صفحات الويب؟",["FTP","HTTP","HTTPS","SMTP"],2,"يضيف HTTPS التشفير إلى نقل صفحات الويب لحماية البيانات."),
+      Q(3,"من مخترع الشبكة العنكبوتية العالمية؟",["بيل غيتس","تيم بيرنرز لي","مارك زوكربيرغ","لاري بيج"],1,"اخترع تيم بيرنرز لي الويب عام ١٩٨٩ أثناء عمله في مختبر سيرن."),
+      Q(3,"كم بتًا في البايت الواحد؟",["٤","٨","١٦","٣٢"],1,"البايت الواحد يتكون من ثمانية بتات.")
+    ],
+    nature:[
+      Q(1,"ما أكبر حيوان بري في العالم؟",["وحيد القرن","الفيل الأفريقي","الزرافة","فرس النهر"],1,"الفيل الأفريقي أكبر الحيوانات البرية حجمًا."),
+      Q(1,"ماذا تأكل الباندا العملاقة غالبًا؟",["اللحم","الخيزران","السمك","العشب"],1,"يشكل الخيزران معظم غذاء الباندا العملاقة."),
+      Q(1,"ما الطائر الذي لا يطير ويعيش في القطب الجنوبي؟",["النعامة","البطريق","البومة","الكيوي"],1,"البطريق طائر لا يطير، لكنه سبّاح ماهر."),
+      Q(1,"ماذا يُسمى صغير الحصان؟",["الجحش","المهر","الحمل","العجل"],1,"صغير الحصان يُسمى المهر."),
+      Q(2,"كم قلبًا للأخطبوط؟",["قلب واحد","قلبان","ثلاثة قلوب","أربعة قلوب"],2,"للأخطبوط ثلاثة قلوب تضخ دمه الأزرق."),
+      Q(2,"ما أسرع حيوان بري؟",["الأسد","الفهد","الغزال","الحصان"],1,"يستطيع الفهد بلوغ سرعة تقارب ١٠٠ كم/ساعة لمسافات قصيرة."),
+      Q(2,"أي شجرة ترمز إلى السلام؟",["النخلة","الزيتون","الأرز","الصنوبر"],1,"غصن الزيتون رمز عالمي قديم للسلام."),
+      Q(2,"ما الغاز الذي تمتصه النباتات لصنع غذائها؟",["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين"],2,"تستخدم النباتات ثاني أكسيد الكربون وضوء الشمس في البناء الضوئي."),
+      Q(3,"ما النبات الذي ينتج أكبر زهرة في العالم؟",["عباد الشمس","الرافليسيا","اللوتس","الأوركيد"],1,"زهرة الرافليسيا في غابات جنوب شرق آسيا هي الأكبر في العالم."),
+      Q(3,"أي حيوان له بصمات أصابع تشبه بصمات الإنسان؟",["الكوالا","الباندا","الكنغر","الليمور"],0,"بصمات أصابع الكوالا شديدة الشبه ببصمات الإنسان."),
+      Q(3,"ما أعمق نقطة معروفة في محيطات الأرض؟",["خندق بورتوريكو","خندق ماريانا","خندق جاوة","خندق تونغا"],1,"يقع أعمق موضع معروف، تشالنجر ديب، في خندق ماريانا بالمحيط الهادئ."),
+      Q(3,"أي طائر يستطيع الطيران إلى الخلف؟",["السنونو","الطنان","الصقر","النورس"],1,"الطائر الطنان الوحيد القادر على الطيران إلى الخلف والثبات في الهواء.")
+    ]
+  };
+  var LETTERS = ["أ","ب","ج","د"];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var home=$("home"), game=$("game"), results=$("results");
+  var state = null, lastMode = null, selectedDiff = DIFFS[1];
+
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function show(el){
+    [home,game,results].forEach(function(s){ s.classList.add("hidden"); });
+    el.classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+
+  /* difficulty selector */
+  var diffsEl = $("diffs");
+  DIFFS.forEach(function(diff){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "diff";
+    b.setAttribute("aria-pressed", diff === selectedDiff ? "true" : "false");
+    b.innerHTML = '<span class="dname">'+diff.name+'</span><span class="ddesc">'+diff.desc+'</span>';
+    b.addEventListener("click", function(){
+      selectedDiff = diff;
+      Array.prototype.forEach.call(diffsEl.children, function(el, i){
+        el.setAttribute("aria-pressed", DIFFS[i] === diff ? "true" : "false");
+      });
+    });
+    diffsEl.appendChild(b);
+  });
+
+  /* category cards */
+  var catsEl = $("cats");
+  CATS.forEach(function(cat){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cat";
+    b.innerHTML = '<span class="ic" style="background:'+cat.color+'" aria-hidden="true">'+ICONS[cat.icon]+'</span>'+
+                  '<span class="name">'+cat.name+'</span><span class="sub">'+cat.sub+'</span>';
+    b.addEventListener("click", function(){ start(cat.id); });
+    catsEl.appendChild(b);
+  });
+  $("mixBtn").addEventListener("click", function(){ start("mix"); });
+
+  function pickByDifficulty(pool, counts){
+    /* counts = [easy, medium, hard] to draw; ramp easy -> hard */
+    var out = [];
+    [1,2,3].forEach(function(level, i){
+      var levelPool = shuffle(pool.filter(function(e){ return e.item.d === level; }));
+      out = out.concat(levelPool.slice(0, counts[i]));
+    });
+    return out;
+  }
+
+  function buildQuestions(mode){
+    var pool = [], counts;
+    if (mode === "mix"){
+      CATS.forEach(function(cat){
+        BANK[cat.id].forEach(function(item){ pool.push({cat:cat.name, item:item}); });
+      });
+      counts = selectedDiff.mix;
+    } else {
+      var cat = CATS.filter(function(c){ return c.id===mode; })[0];
+      BANK[mode].forEach(function(item){ pool.push({cat:cat.name, item:item}); });
+      counts = selectedDiff.cat;
+    }
+    return pickByDifficulty(pool, counts).map(function(entry){
+      var order = shuffle([0,1,2,3]);
+      return {
+        cat: entry.cat,
+        d: entry.item.d,
+        q: entry.item.q,
+        why: entry.item.why,
+        answers: order.map(function(i){ return entry.item.a[i]; }),
+        correct: order.indexOf(entry.item.c)
+      };
+    });
+  }
+
+  function start(mode){
+    lastMode = mode;
+    state = {
+      qs: buildQuestions(mode), idx:0, score:0, hearts:3,
+      correct:0, streak:0, bestStreak:0, locked:false,
+      fifty:true, skip:true, review:[]
+    };
+    $("fiftyBtn").disabled = false;
+    $("skipBtn").disabled = false;
+    show(game);
+    renderHearts();
+    renderQuestion();
+  }
+
+  function renderHearts(){
+    var h = "";
+    for (var i=0;i<3;i++){
+      h += '<svg class="'+(i<state.hearts?"":"off")+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    }
+    $("hearts").innerHTML = h;
+    $("hearts").setAttribute("aria-label","القلوب المتبقية: "+ar(state.hearts));
+  }
+
+  function renderStreak(){
+    var chip = $("streakChip");
+    if (state.streak >= 2){
+      chip.classList.add("show");
+      $("streakTxt").textContent = "سلسلة " + ar(state.streak);
+    } else {
+      chip.classList.remove("show");
+    }
+  }
+
+  function renderQuestion(){
+    var cur = state.qs[state.idx];
+    state.locked = false;
+    $("score").textContent = ar(state.score);
+    $("progBar").style.width = (state.idx / state.qs.length * 100) + "%";
+    $("qCat").textContent = cur.cat + " · سؤال " + ar(state.idx+1) + " من " + ar(state.qs.length);
+    var dtag = $("qDiff");
+    dtag.textContent = DLABEL[cur.d];
+    dtag.className = "dtag d" + cur.d;
+    renderStreak();
+    $("question").textContent = cur.q;
+    $("feedback").className = "feedback";
+    $("feedback").innerHTML = "";
+    $("nextBtn").className = "next";
+    $("nextBtn").textContent = (state.idx === state.qs.length-1) ? "عرض النتيجة ←" : "السؤال التالي ←";
+
+    var box = $("answers");
+    box.innerHTML = "";
+    cur.answers.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ans";
+      b.innerHTML = '<span class="letter" aria-hidden="true">'+LETTERS[i]+'</span><span></span>';
+      b.lastChild.textContent = text;
+      b.addEventListener("click", function(){ answer(i, b); });
+      box.appendChild(b);
+    });
+  }
+
+  /* choice: 0-3 answer, -2 skipped via lifeline */
+  function answer(choice, btn){
+    if (state.locked) return;
+    state.locked = true;
+    var cur = state.qs[state.idx];
+    var buttons = $("answers").children;
+    var right = choice === cur.correct;
+    for (var i=0;i<buttons.length;i++){
+      buttons[i].disabled = true;
+      if (i === cur.correct) buttons[i].classList.add("correct");
+    }
+    var fb = $("feedback");
+    if (right){
+      state.correct++;
+      state.streak++;
+      state.bestStreak = Math.max(state.bestStreak, state.streak);
+      var gained = DBASE[cur.d] + (state.streak-1) * 20;
+      state.score += gained;
+      fb.className = "feedback show ok";
+      fb.innerHTML = "<b>إجابة صحيحة! +" + ar(gained) + " نقطة</b>" +
+        (state.streak >= 2 ? " · سلسلة " + ar(state.streak) + " إجابات صحيحة" : "") +
+        "<br>" + cur.why;
+    } else if (choice === -2){
+      state.streak = 0;
+      fb.className = "feedback show skip";
+      fb.innerHTML = "<b>تخطيت السؤال</b> دون خسارة قلب. الإجابة الصحيحة: " +
+        cur.answers[cur.correct] + "<br>" + cur.why;
+    } else {
+      if (btn) btn.classList.add("wrong");
+      state.streak = 0;
+      state.hearts--;
+      renderHearts();
+      fb.className = "feedback show no";
+      fb.innerHTML = "<b>إجابة غير صحيحة</b> الإجابة الصحيحة: " +
+        cur.answers[cur.correct] + "<br>" + cur.why;
+    }
+    state.review.push({
+      q: cur.q, cat: cur.cat, ok: right, skipped: choice === -2,
+      your: choice >= 0 ? cur.answers[choice] : null,
+      correctText: cur.answers[cur.correct]
+    });
+    renderStreak();
+    $("score").textContent = ar(state.score);
+    $("progBar").style.width = ((state.idx+1) / state.qs.length * 100) + "%";
+    if (state.hearts <= 0 && state.idx < state.qs.length-1){
+      $("nextBtn").textContent = "انتهت القلوب — عرض النتيجة ←";
+    }
+    $("nextBtn").classList.add("show");
+    $("nextBtn").focus({preventScroll:true});
+  }
+
+  $("nextBtn").addEventListener("click", function(){
+    if (state.hearts <= 0 || state.idx >= state.qs.length-1){ finish(); return; }
+    state.idx++;
+    renderQuestion();
+  });
+
+  $("fiftyBtn").addEventListener("click", function(){
+    if (!state || state.locked || !state.fifty) return;
+    state.fifty = false;
+    this.disabled = true;
+    var cur = state.qs[state.idx];
+    var wrongIdx = shuffle([0,1,2,3].filter(function(i){ return i !== cur.correct; })).slice(0,2);
+    var buttons = $("answers").children;
+    wrongIdx.forEach(function(i){ buttons[i].disabled = true; buttons[i].classList.add("gone"); });
+  });
+
+  $("skipBtn").addEventListener("click", function(){
+    if (!state || state.locked || !state.skip) return;
+    state.skip = false;
+    this.disabled = true;
+    answer(-2, null);
+  });
+
+  $("quitBtn").addEventListener("click", function(){
+    show(home);
+  });
+
+  function finish(){
+    var total = state.qs.length;
+    var answered = state.review.length;
+    var ratio = answered ? state.correct / answered : 0;
+    var title, verdict, stars, rank;
+    if (state.hearts <= 0 && state.idx < total-1){
+      title = "انتهت القلوب!";
+      verdict = "وصلت إلى السؤال " + ar(state.idx+1) + " من " + ar(total) + " على مستوى " + selectedDiff.name + ". جرّب مرة ثانية واستخدم وسائل المساعدة بحكمة.";
+      stars = ratio >= .5 ? 2 : 1;
+      rank = "مقاتل عنيد";
+    } else if (ratio === 1){
+      title = "علامة كاملة!";
+      verdict = "كل الإجابات صحيحة على مستوى " + selectedDiff.name + "… أنت فطين فعلًا.";
+      stars = 3;
+      rank = "فطين الأسطوري";
+    } else if (ratio >= .75){
+      title = "أداء رائع!";
+      verdict = "قريب جدًا من العلامة الكاملة على مستوى " + selectedDiff.name + "، جولة ثانية وتجيبها.";
+      stars = 3;
+      rank = "نجم المعرفة";
+    } else if (ratio >= .5){
+      title = "محاولة طيبة!";
+      verdict = "عندك أساس قوي، ومع جولة ثانية على مستوى " + selectedDiff.name + " ترتفع نتيجتك.";
+      stars = 2;
+      rank = "باحث مجتهد";
+    } else if (ratio >= .25){
+      title = "بداية لا بأس بها!";
+      verdict = "كل فطين بدأ من هنا. راجع إجاباتك تحت، والعب مرة ثانية وشف الفرق.";
+      stars = 1;
+      rank = "فضولي صاعد";
+    } else {
+      title = "الجولة الجاية أفضل!";
+      verdict = "راجع الإجابات الصحيحة تحت، وجرّب مستوى أسهل أو تصنيفًا تحبه أكثر.";
+      stars = 1;
+      rank = "مستكشف جديد";
+    }
+    $("resTitle").textContent = title;
+    $("resRank").textContent = "لقبك: " + rank;
+    $("resVerdict").textContent = verdict;
+    $("stScore").textContent = ar(state.score);
+    $("stCorrect").textContent = ar(state.correct) + "/" + ar(answered);
+    $("stAcc").textContent = ar(Math.round(ratio * 100)) + "٪";
+    $("stStreak").textContent = ar(state.bestStreak);
+    var s = "";
+    for (var i=0;i<3;i++){
+      s += '<svg class="'+(i<stars?"on":"")+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
+    }
+    $("stars").innerHTML = s;
+
+    var list = $("reviewList");
+    list.innerHTML = "";
+    state.review.forEach(function(r){
+      var item = document.createElement("div");
+      item.className = "rev-item";
+      var markClass = r.ok ? "ok" : (r.skipped ? "skip" : "no");
+      var markIcon = r.ok
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+        : (r.skipped
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>');
+      var detail;
+      if (r.ok) detail = "إجابتك: <b></b>";
+      else if (r.skipped) detail = "تخطيت السؤال · الصحيحة: <b></b>";
+      else if (r.your) detail = "إجابتك: <span class='your'></span> · الصحيحة: <b></b>";
+      else detail = "دون إجابة · الصحيحة: <b></b>";
+      item.innerHTML = '<span class="rev-mark '+markClass+'" aria-hidden="true">'+markIcon+'</span>'+
+        '<span><span class="rev-q"></span><br><span class="rev-a">'+detail+'</span></span>';
+      item.querySelector(".rev-q").textContent = r.cat + " · " + r.q;
+      item.querySelector(".rev-a b").textContent = r.ok ? r.your : r.correctText;
+      var yourEl = item.querySelector(".your");
+      if (yourEl) yourEl.textContent = r.your;
+      list.appendChild(item);
+    });
+
+    show(results);
+    if (stars === 3) confetti();
+  }
+
+  function confetti(){
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div");
+    box.className = "confetti";
+    var colors = ["#6d28d9","#db2777","#f59e0b","#0d9488","#2563eb"];
+    for (var i=0;i<70;i++){
+      var p = document.createElement("i");
+      p.style.left = Math.random()*100 + "%";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (2.2 + Math.random()*1.6) + "s";
+      p.style.animationDelay = (Math.random()*0.5) + "s";
+      if (i % 3 === 0) p.style.borderRadius = "50%";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function(){ box.remove(); }, 4600);
+  }
+
+  $("againBtn").addEventListener("click", function(){ start(lastMode); });
+  $("homeBtn").addEventListener("click", function(){ show(home); });
+})();
+</script>
+</body>
+</html>
