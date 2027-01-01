@@ -1123,7 +1123,7 @@
   setTimeout(showOnScreen, 400);
 })();
 
-/* PWA: service worker + top install banner (Android prompt / iOS guide). */
+/* PWA: service worker + bottom install banner (Android prompt / iOS guide). */
 (function () {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
@@ -1146,14 +1146,15 @@
   function isEn() { return document.documentElement.lang === "en"; }
   function texts(ios) {
     if (isEn()) return ios
-      ? { t: "Install the NOVISTA app", s: "Tap Share, then “Add to Home Screen”", go: null, x: "Close" }
-      : { t: "Install the NOVISTA app", s: "NOVISTA App Studio on your home screen", go: "Install", x: "Close" };
+      ? { t: "Install the NOVISTA app", s: "Share → Add to Home Screen", go: null, x: "Close" }
+      : { t: "Install the NOVISTA app", s: "On your home screen", go: "Install", x: "Close" };
     return ios
-      ? { t: "ثبّت تطبيق NOVISTA", s: "للتثبيت: مشاركة ثم «إضافة إلى الشاشة الرئيسية»", go: null, x: "إغلاق" }
-      : { t: "ثبّت تطبيق NOVISTA", s: "نوفيستا على شاشتك الرئيسية كتطبيق", go: "تثبيت", x: "إغلاق" };
+      ? { t: "ثبّت تطبيق NOVISTA", s: "مشاركة ← إضافة للشاشة الرئيسية", go: null, x: "إغلاق" }
+      : { t: "ثبّت تطبيق NOVISTA", s: "على شاشتك الرئيسية", go: "تثبيت", x: "إغلاق" };
   }
   function hide(remember) {
     if (remember) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+    document.body.classList.remove("pwa-open");
     if (bar) { bar.classList.remove("show"); setTimeout(function () { bar.remove(); bar = null; }, 400); }
   }
   function show(ios) {
@@ -1184,6 +1185,7 @@
       });
     }
     document.body.appendChild(bar);
+    document.body.classList.add("pwa-open");
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("show"); }); });
   }
 
