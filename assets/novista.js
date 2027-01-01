@@ -1122,3 +1122,80 @@
   window.requestAnimationFrame(showOnScreen);
   setTimeout(showOnScreen, 400);
 })();
+
+/* PWA: service worker + top install banner (Android prompt / iOS guide). */
+(function () {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+  var standalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  if (standalone) return;
+  var KEY = "novista-pwa-dismissed";
+  function dismissedRecently() {
+    try {
+      var t = parseInt(localStorage.getItem(KEY) || "0", 10);
+      return t && (Date.now() - t) < 14 * 24 * 60 * 60 * 1000;
+    } catch (e) { return false; }
+  }
+  if (dismissedRecently()) return;
+
+  var deferred = null, bar = null;
+  function isEn() { return document.documentElement.lang === "en"; }
+  function texts(ios) {
+    if (isEn()) return ios
+      ? { t: "Install the NOVISTA app", s: "Tap Share, then “Add to Home Screen”", go: null, x: "Close" }
+      : { t: "Install the NOVISTA app", s: "NOVISTA App Studio on your home screen", go: "Install", x: "Close" };
+    return ios
+      ? { t: "ثبّت تطبيق NOVISTA", s: "للتثبيت: مشاركة ثم «إضافة إلى الشاشة الرئيسية»", go: null, x: "إغلاق" }
+      : { t: "ثبّت تطبيق NOVISTA", s: "نوفيستا على شاشتك الرئيسية كتطبيق", go: "تثبيت", x: "إغلاق" };
+  }
+  function hide(remember) {
+    if (remember) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+    if (bar) { bar.classList.remove("show"); setTimeout(function () { bar.remove(); bar = null; }, 400); }
+  }
+  function show(ios) {
+    if (bar) return;
+    var tx = texts(ios);
+    bar = document.createElement("div");
+    bar.id = "pwa-install";
+    bar.setAttribute("role", "dialog");
+    bar.innerHTML = '<img src="/favicon.png" alt="" />' +
+      '<div class="pwa-txt"><b></b><span></span></div>' +
+      (tx.go ? '<button type="button" class="pwa-go"></button>' : "") +
+      '<button type="button" class="pwa-x" aria-label="">✕</button>';
+    bar.querySelector("b").textContent = tx.t;
+    bar.querySelector("span").textContent = tx.s;
+    var x = bar.querySelector(".pwa-x");
+    x.setAttribute("aria-label", tx.x);
+    x.addEventListener("click", function () { hide(true); });
+    var go = bar.querySelector(".pwa-go");
+    if (go) {
+      go.textContent = tx.go;
+      go.addEventListener("click", function () {
+        if (!deferred) { hide(true); return; }
+        deferred.prompt();
+        deferred.userChoice.then(function (choice) {
+          deferred = null;
+          hide(choice && choice.outcome !== "accepted");
+        });
+      });
+    }
+    document.body.appendChild(bar);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("show"); }); });
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    show(false);
+  });
+  window.addEventListener("appinstalled", function () { hide(true); });
+
+  var ua = navigator.userAgent || "";
+  var iosSafari = /iPhone|iPad|iPod/.test(ua) && /Safari/.test(ua) &&
+    !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  if (iosSafari) setTimeout(function () { show(true); }, 1500);
+})();
