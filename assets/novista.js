@@ -1159,15 +1159,33 @@
     if (bar) { bar.classList.remove("show"); setTimeout(function () { if (bar) bar.remove(); bar = null; }, 400); }
   }
   function promptInstall(onDone) {
-    if (!deferred) return false;
-    deferred.prompt();
-    deferred.userChoice.then(function (choice) {
-      var accepted = choice && choice.outcome === "accepted";
-      deferred = null;
-      if (accepted) { hide(false); if (card) card.remove(); }
-      if (onDone) onDone(accepted);
-    });
-    return true;
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function (choice) {
+        var accepted = choice && choice.outcome === "accepted";
+        deferred = null;
+        if (accepted) { hide(false); if (card) card.remove(); }
+        if (onDone) onDone(accepted);
+      });
+      return true;
+    }
+    /* Web Install API (Chrome/Edge desktop): progressive enhancement only
+       when no beforeinstallprompt was captured, so prompts never double. */
+    if (typeof navigator.install === "function") {
+      try {
+        Promise.resolve(navigator.install()).then(function () {
+          hide(false);
+          if (card) card.remove();
+          if (onDone) onDone(true);
+        }, function () {
+          if (onDone) onDone(false);
+        });
+      } catch (e) {
+        if (onDone) onDone(false);
+      }
+      return true;
+    }
+    return false;
   }
   function show(ios) {
     if (bar || dismissedRecently()) return;
@@ -1206,6 +1224,12 @@
     if (card) card.remove();
   });
   if (iosSafari) setTimeout(function () { show(true); }, 1500);
+  else if (typeof navigator.install === "function") {
+    /* No beforeinstallprompt may ever fire where navigator.install exists;
+       offer the same banner after a short delay (show() still applies the
+       dismissed-recently rule; standalone already returned above). */
+    setTimeout(function () { if (!deferred) show(false); }, 1500);
+  }
 
   /* Homepage install card: stays even if the top banner was dismissed. */
   if (card) {
