@@ -1123,7 +1123,7 @@
   setTimeout(showOnScreen, 400);
 })();
 
-/* PWA: service worker + bottom install banner (Android prompt / iOS guide). */
+/* PWA: service worker + compact top install banner below header (Android prompt / iOS guide). */
 (function () {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
@@ -1154,7 +1154,6 @@
   }
   function hide(remember) {
     if (remember) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
-    document.body.classList.remove("pwa-open");
     if (bar) { bar.classList.remove("show"); setTimeout(function () { bar.remove(); bar = null; }, 400); }
   }
   function show(ios) {
@@ -1184,8 +1183,9 @@
         });
       });
     }
-    document.body.appendChild(bar);
-    document.body.classList.add("pwa-open");
+    var hdr = document.querySelector("header");
+    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("show"); }); });
   }
 
