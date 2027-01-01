@@ -411,8 +411,32 @@
     var base = next === "en" ? "/en/" : "/";
     location.href = route && !hash ? base + route + "/" : base + hash;
   }
-  btnAr.addEventListener("click", function(){ if (lang !== "ar") goLang("ar"); });
-  btnEn.addEventListener("click", function(){ if (lang !== "en") goLang("en"); });
+  /* Device-language detection, first visit only: a non-Arabic device
+     landing on an Arabic page is sent to the English twin once, and the
+     choice is saved so it never repeats. An explicit /en/ URL always
+     wins, the manual buttons update the saved choice, and crawlers are
+     excluded so indexing of both versions is untouched. */
+  var LANG_PREF_KEY = "novista-lang";
+  function savedLang(){
+    try { var v = localStorage.getItem(LANG_PREF_KEY); return (v === "ar" || v === "en") ? v : null; }
+    catch (e) { return null; }
+  }
+  function saveLang(next){
+    try { localStorage.setItem(LANG_PREF_KEY, next); } catch (e) {}
+  }
+  btnAr.addEventListener("click", function(){ saveLang("ar"); if (lang !== "ar") goLang("ar"); });
+  btnEn.addEventListener("click", function(){ saveLang("en"); if (lang !== "en") goLang("en"); });
+
+  if (!savedLang() && !/^\/en(\/|$)/.test(location.pathname) &&
+      location.hash !== "#en" && location.hash !== "#ar" &&
+      !/bot|crawl|spider|slurp|bingpreview|facebookexternalhit/i.test(navigator.userAgent || "")){
+    var deviceLangs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    var detected = /^ar\b/i.test(deviceLangs[0] || "") ? "ar" : "en";
+    saveLang(detected);
+    if (detected === "en"){
+      location.replace("/en" + (location.pathname === "/" ? "/" : location.pathname) + location.search + location.hash);
+    }
+  }
 
   /* /en/ is English; #en deep link still preselects; otherwise Arabic. */
   if (/^\/en(\/|$)/.test(location.pathname) || location.hash === "#en") apply("en"); else apply("ar");
