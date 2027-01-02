@@ -575,36 +575,74 @@
   var renderSkills = makePager("ai-skills", "skills-grid", "skills-pagination",
     "مهارة", "skills", "صفحات المهارات", "Skill pages");
 
-  /* Homepage explore grid: search filter + 12 per page with pager,
-     same pattern as the section pagers. */
-  var exploreGrid = document.querySelector(".explore-grid");
+  /* Homepage categories: all coloured category buttons visible at once
+     (no pager), a search box under them, and the chosen category's real
+     items shown below in place, 12 per page — like ROZSH. Items come
+     from assets/home-catalog.js (copied from the section pages); the
+     section pages themselves stay as the canonical full pages. */
+  var homeCats = document.getElementById("home-cats");
+  var homeItems = document.getElementById("home-items");
   var exploreSearch = document.getElementById("explore-search");
   var explorePager = document.getElementById("explore-pagination");
   var exploreEmpty = document.getElementById("explore-empty");
-  var exploreCards = exploreGrid ? Array.prototype.slice.call(exploreGrid.querySelectorAll(".explore-card")) : [];
+  var homeViewAll = document.getElementById("home-viewall");
+  var homeCat = "ai-skills";
   var explorePage = 1;
-  function exploreText(card){
-    var parts = [card.textContent || ""];
-    var nodes = card.querySelectorAll("[data-t-ar],[data-t-en]");
-    for (var i = 0; i < nodes.length; i++){
-      parts.push(nodes[i].getAttribute("data-t-ar") || "");
-      parts.push(nodes[i].getAttribute("data-t-en") || "");
-    }
-    return parts.join(" ").toLowerCase();
+  function homeCatalog(){
+    return (window.NOVISTA_HOME_CATALOG && window.NOVISTA_HOME_CATALOG[homeCat]) || [];
+  }
+  function homeHref(href){
+    if (lang === "en" && href.charAt(0) === "/" && href.indexOf("/en/") !== 0)
+      return "/en" + href;
+    return href;
   }
   function renderExplore(scroll){
-    if (!exploreGrid || !explorePager) return;
+    if (!homeCats || !homeItems || !explorePager) return;
+    var btns = homeCats.querySelectorAll(".home-cat");
+    var activeBtn = null;
+    for (var b = 0; b < btns.length; b++){
+      var on = btns[b].getAttribute("data-cat") === homeCat;
+      btns[b].classList.toggle("is-active", on);
+      btns[b].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) activeBtn = btns[b];
+    }
+    if (homeViewAll && activeBtn)
+      homeViewAll.setAttribute("href", homeHref(activeBtn.getAttribute("data-href") || "/"));
     var q = exploreSearch ? exploreSearch.value.trim().toLowerCase() : "";
-    var matching = exploreCards.filter(function(c){ return !q || exploreText(c).indexOf(q) > -1; });
+    var matching = homeCatalog().filter(function(it){
+      if (!q) return true;
+      return (it.tar + " " + it.ten + " " + it.dar + " " + it.den).toLowerCase().indexOf(q) > -1;
+    });
     var pages = Math.max(1, Math.ceil(matching.length / 12));
     if (explorePage > pages) explorePage = pages;
     if (explorePage < 1) explorePage = 1;
-    exploreCards.forEach(function(c){ c.hidden = true; });
-    matching.slice((explorePage - 1) * 12, explorePage * 12).forEach(function(c){ c.hidden = false; });
+    homeItems.innerHTML = "";
+    matching.slice((explorePage - 1) * 12, explorePage * 12).forEach(function(it){
+      var a = document.createElement("a");
+      a.className = "prompt-card home-item";
+      a.href = homeHref(it.href);
+      if (it.img){
+        var fig = document.createElement("figure");
+        fig.className = "prompt-media";
+        var img = document.createElement("img");
+        img.src = it.img; img.loading = "lazy"; img.decoding = "async";
+        img.alt = lang === "ar" ? it.tar : it.ten;
+        fig.appendChild(img); a.appendChild(fig);
+      }
+      var body = document.createElement("div");
+      body.className = "prompt-body";
+      var h3 = document.createElement("h3");
+      h3.textContent = lang === "ar" ? it.tar : it.ten;
+      var p = document.createElement("p");
+      p.className = "prompt-desc";
+      p.textContent = lang === "ar" ? it.dar : it.den;
+      body.appendChild(h3); body.appendChild(p); a.appendChild(body);
+      homeItems.appendChild(a);
+    });
     if (exploreEmpty) exploreEmpty.hidden = matching.length > 0;
     explorePager.innerHTML = "";
     explorePager.hidden = pages <= 1;
-    explorePager.setAttribute("aria-label", lang === "ar" ? "صفحات التصنيفات" : "Category pages");
+    explorePager.setAttribute("aria-label", lang === "ar" ? "صفحات العناصر" : "Item pages");
     function addBtn(label, target, opts){
       opts = opts || {};
       var btn = document.createElement("button");
@@ -623,11 +661,18 @@
     var status = document.createElement("span");
     status.className = "page-status";
     status.textContent = lang === "ar"
-      ? "الصفحة " + pageDigits(explorePage) + " من " + pageDigits(pages) + " — " + pageDigits(matching.length) + " تصنيفًا"
-      : "Page " + explorePage + " of " + pages + " — " + matching.length + " categories";
+      ? "الصفحة " + pageDigits(explorePage) + " من " + pageDigits(pages) + " — " + pageDigits(matching.length) + " عنصرًا"
+      : "Page " + explorePage + " of " + pages + " — " + matching.length + " items";
     explorePager.appendChild(status);
-    if (scroll && exploreSearch) exploreSearch.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll && homeItems) homeItems.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  if (homeCats) homeCats.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest(".home-cat") : null;
+    if (!btn) return;
+    homeCat = btn.getAttribute("data-cat");
+    explorePage = 1;
+    renderExplore(false);
+  });
   if (exploreSearch) exploreSearch.addEventListener("input", function(){ explorePage = 1; renderExplore(false); });
   renderExplore(false);
   window.__novistaPagination = function(){ renderPrompts(false); renderShortcuts(false); renderWallpapers(false); renderAiTools(false); renderVideos(false); renderSkills(false); renderExplore(false); };
@@ -1213,6 +1258,11 @@
   });
   window.requestAnimationFrame(showOnScreen);
   setTimeout(showOnScreen, 400);
+  /* Hard safety net: no card may stay invisible if the observer or a
+     pager interaction ever misses it (e.g. shown after being hidden). */
+  setTimeout(function(){
+    for (var s = 0; s < els.length; s++) els[s].classList.add("fx-in");
+  }, 1600);
 })();
 
 /* PWA: service worker + compact top install banner below header + homepage install card. */
