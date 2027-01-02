@@ -1056,3 +1056,11 @@
     .rozsh-promo .rozsh-ic{width:52px;height:52px;border-radius:13px}
     .rozsh-promo .rozsh-go{width:100%;text-align:center;padding:12px}
   }
+  /* explore search + pagination (2027-01-02) */
+  .explore-search{margin:0 0 20px}
+  .explore-search input{width:100%;box-sizing:border-box;padding:14px 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(14,15,38,.6);color:var(--ink);font:inherit;font-size:1rem;min-height:50px}
+  .explore-search input::placeholder{color:var(--muted)}
+  .explore-search input:focus{outline:2px solid var(--violet);outline-offset:2px}
+  .explore-card[hidden]{display:none}
+  .explore-empty{margin:8px 0 0;color:var(--muted);text-align:center;font-weight:600}
+  html[data-theme="light"] .explore-search input{background:rgba(255,255,255,.75)}

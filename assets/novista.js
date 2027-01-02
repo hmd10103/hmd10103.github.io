@@ -198,7 +198,7 @@
   var btnEn = document.getElementById("btn-en");
 
   /* Standalone page views: each hash shows only that page. */
-  var VIEWS = ["privacy-fatin","privacy-case-file","privacy-lamsa","privacy-rowati","privacy-website","terms","prompts","app-fatin","app-lamsa","app-case-file","app-rowati","about","contact","tools","guides","daily-question","ai-shortcuts","wallpapers","ai-tools","videos","ringtones"];
+  var VIEWS = ["privacy-fatin","privacy-case-file","privacy-lamsa","privacy-rowati","privacy-website","terms","prompts","app-fatin","app-lamsa","app-case-file","app-rowati","about","contact","tools","guides","daily-question","ai-shortcuts","wallpapers","ai-tools","videos","ringtones","ai-skills"];
   function isViewHash(h){ return VIEWS.indexOf(h.slice(1)) > -1; }
   var VIEW_META = {
     home:{ar:{t:"NOVISTA نوفيستا | تطبيقات أندرويد وبرومات ذكاء اصطناعي جاهزة — AI Prompts",
@@ -269,6 +269,10 @@
       d:"أدوات سريعة مجانية تعمل في متصفحك من نوفيستا: مولّد رمز QR، مولّد كلمة سر قوية، محوّل وحدات، حاسبة خصم ونسبة، وتحويل التاريخ الهجري والميلادي، دون تسجيل ودون إرسال بيانات."},
       en:{t:"Quick Tools | QR, Password, Unit Converter — NOVISTA",
       d:"Free quick tools from NOVISTA that work in your browser: QR code generator, strong password generator, unit converter, discount and percentage calculator, and Hijri/Gregorian date conversion, with no sign-up and no data sent."}},
+    "ai-skills":{ar:{t:"مهارات الذكاء الاصطناعي الجاهزة للنسخ | NOVISTA",
+      d:"٢٠ مهارة ذكاء اصطناعي أصلية من نوفيستا جاهزة للنسخ: كتابة وتسويق وبرمجة ودراسة وأعمال، تعمل في ChatGPT وClaude وGemini."},
+      en:{t:"Ready-to-Copy AI Skills | NOVISTA",
+      d:"20 original ready-to-copy AI skills from NOVISTA: writing, marketing, coding, study and business, working in ChatGPT, Claude and Gemini."}},
     guides:{ar:{t:"أدلة قصيرة | برومت احترافي وتنظيف الجوال وتقوية الذاكرة — NOVISTA",
       d:"أدلة عملية قصيرة من نوفيستا: كيف تكتب برومت صورة احترافي، وكيف تنظف جوالك بأمان دون حذف تلقائي، وكيف تقوّي ذاكرتك بأسئلة يومية."},
       en:{t:"Short Guides | Image Prompts, Phone Cleaning, Memory — NOVISTA",
@@ -465,6 +469,12 @@
 
   function cardLabels(el){
     var dict = I18N[lang];
+    if (el.closest && el.closest("#ai-skills")){
+      return { copy: lang === "ar" ? "انسخ المهارة" : "Copy skill",
+               copied: dict.copied_prompt,
+               show: lang === "ar" ? "عرض المهارة" : "Show skill",
+               hide: lang === "ar" ? "إخفاء المهارة" : "Hide skill" };
+    }
     if (el.closest && el.closest("#ai-shortcuts")){
       return { copy: lang === "ar" ? "نسخ المثال" : "Copy example",
                copied: dict.copied_prompt,
@@ -562,7 +572,65 @@
     "أداة", "tools", "صفحات الأدوات", "AI tool pages");
   var renderVideos = makePager("videos", "video-grid", "video-pagination",
     "فيديو", "videos", "صفحات الفيديوهات", "Video pages", 6);
-  window.__novistaPagination = function(){ renderPrompts(false); renderShortcuts(false); renderWallpapers(false); renderAiTools(false); renderVideos(false); };
+  var renderSkills = makePager("ai-skills", "skills-grid", "skills-pagination",
+    "مهارة", "skills", "صفحات المهارات", "Skill pages");
+
+  /* Homepage explore grid: search filter + 12 per page with pager,
+     same pattern as the section pagers. */
+  var exploreGrid = document.querySelector(".explore-grid");
+  var exploreSearch = document.getElementById("explore-search");
+  var explorePager = document.getElementById("explore-pagination");
+  var exploreEmpty = document.getElementById("explore-empty");
+  var exploreCards = exploreGrid ? Array.prototype.slice.call(exploreGrid.querySelectorAll(".explore-card")) : [];
+  var explorePage = 1;
+  function exploreText(card){
+    var parts = [card.textContent || ""];
+    var nodes = card.querySelectorAll("[data-t-ar],[data-t-en]");
+    for (var i = 0; i < nodes.length; i++){
+      parts.push(nodes[i].getAttribute("data-t-ar") || "");
+      parts.push(nodes[i].getAttribute("data-t-en") || "");
+    }
+    return parts.join(" ").toLowerCase();
+  }
+  function renderExplore(scroll){
+    if (!exploreGrid || !explorePager) return;
+    var q = exploreSearch ? exploreSearch.value.trim().toLowerCase() : "";
+    var matching = exploreCards.filter(function(c){ return !q || exploreText(c).indexOf(q) > -1; });
+    var pages = Math.max(1, Math.ceil(matching.length / 12));
+    if (explorePage > pages) explorePage = pages;
+    if (explorePage < 1) explorePage = 1;
+    exploreCards.forEach(function(c){ c.hidden = true; });
+    matching.slice((explorePage - 1) * 12, explorePage * 12).forEach(function(c){ c.hidden = false; });
+    if (exploreEmpty) exploreEmpty.hidden = matching.length > 0;
+    explorePager.innerHTML = "";
+    explorePager.hidden = pages <= 1;
+    explorePager.setAttribute("aria-label", lang === "ar" ? "صفحات التصنيفات" : "Category pages");
+    function addBtn(label, target, opts){
+      opts = opts || {};
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "page-btn"; btn.textContent = label;
+      if (opts.current) btn.setAttribute("aria-current", "page");
+      if (opts.disabled) btn.disabled = true;
+      if (opts.aria) btn.setAttribute("aria-label", opts.aria);
+      btn.addEventListener("click", function(){ explorePage = target; renderExplore(true); });
+      explorePager.appendChild(btn);
+    }
+    addBtn(lang === "ar" ? "السابق" : "Previous", explorePage - 1, { disabled: explorePage <= 1 });
+    for (var n = 1; n <= pages; n++)
+      addBtn(pageDigits(n), n, { current: n === explorePage,
+        aria: (lang === "ar" ? "الصفحة " : "Page ") + pageDigits(n) });
+    addBtn(lang === "ar" ? "التالي" : "Next", explorePage + 1, { disabled: explorePage >= pages });
+    var status = document.createElement("span");
+    status.className = "page-status";
+    status.textContent = lang === "ar"
+      ? "الصفحة " + pageDigits(explorePage) + " من " + pageDigits(pages) + " — " + pageDigits(matching.length) + " تصنيفًا"
+      : "Page " + explorePage + " of " + pages + " — " + matching.length + " categories";
+    explorePager.appendChild(status);
+    if (scroll && exploreSearch) exploreSearch.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (exploreSearch) exploreSearch.addEventListener("input", function(){ explorePage = 1; renderExplore(false); });
+  renderExplore(false);
+  window.__novistaPagination = function(){ renderPrompts(false); renderShortcuts(false); renderWallpapers(false); renderAiTools(false); renderVideos(false); renderSkills(false); renderExplore(false); };
   /* Play a video inside the page; the YouTube player loads only on tap.
      Starting another video, or leaving the view, stops the current one
      and restores its thumbnail button. */
