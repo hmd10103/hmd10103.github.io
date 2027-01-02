@@ -609,7 +609,11 @@
     if (homeViewAll && activeBtn)
       homeViewAll.setAttribute("href", homeHref(activeBtn.getAttribute("data-href") || "/"));
     var q = exploreSearch ? exploreSearch.value.trim().toLowerCase() : "";
-    var matching = homeCatalog().filter(function(it){
+    /* Catalog is authored oldest-to-newest like the section pages, so
+       reverse for newest first; fixed-order categories keep their order. */
+    var catalog = homeCatalog().slice();
+    if (["apps","tools","about","contact","daily-question"].indexOf(homeCat) < 0) catalog.reverse();
+    var matching = catalog.filter(function(it){
       if (!q) return true;
       return (it.tar + " " + it.ten + " " + it.dar + " " + it.den).toLowerCase().indexOf(q) > -1;
     });

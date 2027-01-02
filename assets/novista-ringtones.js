@@ -43,7 +43,7 @@ var cat="all",page=1;var PAGE=12;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function catLabel(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return lang()==="en"?CATS[i][2]:CATS[i][1];return c;}
-function matching(){return DATA.filter(function(d){return cat==="all"||d.cat===cat;});}
+function matching(){return DATA.filter(function(d){return cat==="all"||d.cat===cat;}).reverse();}
 function renderFilters(){
  if(!filtersEl)return;
  filtersEl.innerHTML=CATS.map(function(c){
