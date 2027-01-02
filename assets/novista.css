@@ -1090,6 +1090,19 @@
   .home-cat.is-active .home-cat-count{background:rgba(255,255,255,.25);color:#fff}
   .home-items{margin-top:4px}
   .home-item{text-decoration:none;color:inherit}
+  .home-actions{margin-top:14px}
+  .home-actions .wp-download{flex:1;justify-content:center}
+  .ring-actions{display:flex;gap:10px}
+  .ring-play{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;
+    border:0;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:.9rem;min-height:46px;cursor:pointer;
+    box-shadow:0 8px 22px rgba(var(--acc-deep-rgb),.4);transition:.2s;font-family:inherit}
+  .ring-play:hover{transform:translateY(-2px)}
+  .ring-play svg{width:16px;height:16px;flex:none}
+  .ring-dl{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;
+    border-radius:999px;border:1px solid var(--line2);color:var(--ink);font-weight:700;font-size:.9rem;min-height:46px;transition:.2s;text-decoration:none}
+  .ring-dl:hover{border-color:var(--violet2);transform:translateY(-2px)}
+  .ring-dl svg{width:16px;height:16px;flex:none}
+  .home-item.playing{border-color:var(--violet2)}
   .home-viewall{text-align:center;margin:22px 0 0}
   .home-viewall a{font-weight:800;color:var(--acc-soft,#c4b5fd)}
   .home-noscript{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}

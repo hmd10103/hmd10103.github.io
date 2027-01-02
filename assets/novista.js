@@ -469,13 +469,15 @@
 
   function cardLabels(el){
     var dict = I18N[lang];
-    if (el.closest && el.closest("#ai-skills")){
+    var homeCard = el.closest ? el.closest("[data-home-cat]") : null;
+    var homeCatName = homeCard ? homeCard.getAttribute("data-home-cat") : "";
+    if ((el.closest && el.closest("#ai-skills")) || homeCatName === "ai-skills"){
       return { copy: lang === "ar" ? "انسخ المهارة" : "Copy skill",
                copied: dict.copied_prompt,
                show: lang === "ar" ? "عرض المهارة" : "Show skill",
                hide: lang === "ar" ? "إخفاء المهارة" : "Hide skill" };
     }
-    if (el.closest && el.closest("#ai-shortcuts")){
+    if ((el.closest && el.closest("#ai-shortcuts")) || homeCatName === "ai-shortcuts"){
       return { copy: lang === "ar" ? "نسخ المثال" : "Copy example",
                copied: dict.copied_prompt,
                show: lang === "ar" ? "عرض المثال" : "Show example",
@@ -622,26 +624,129 @@
     if (explorePage < 1) explorePage = 1;
     homeItems.innerHTML = "";
     matching.slice((explorePage - 1) * 12, explorePage * 12).forEach(function(it){
-      var a = document.createElement("a");
-      a.className = "prompt-card home-item";
-      a.href = homeHref(it.href);
+      var card = document.createElement("article");
+      card.className = "prompt-card home-item";
+      card.setAttribute("data-home-cat", homeCat);
+      var title = lang === "ar" ? it.tar : it.ten;
+      var desc = lang === "ar" ? it.dar : it.den;
       if (it.img){
         var fig = document.createElement("figure");
         fig.className = "prompt-media";
         var img = document.createElement("img");
         img.src = it.img; img.loading = "lazy"; img.decoding = "async";
-        img.alt = lang === "ar" ? it.tar : it.ten;
-        fig.appendChild(img); a.appendChild(fig);
+        img.alt = title;
+        if (homeCat === "youtube" && it.vid){
+          var play = document.createElement("button");
+          play.type = "button"; play.className = "video-play";
+          play.setAttribute("data-video", it.vid);
+          play.setAttribute("aria-label", (lang === "ar" ? "تشغيل الفيديو: " : "Play the video: ") + title);
+          var playBtn = document.createElement("span");
+          playBtn.className = "video-play-btn";
+          playBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+          play.appendChild(img); play.appendChild(playBtn); fig.appendChild(play);
+        } else {
+          var imgLink = document.createElement("a");
+          imgLink.href = homeHref(it.href);
+          imgLink.setAttribute("aria-label", title);
+          imgLink.appendChild(img); fig.appendChild(imgLink);
+        }
+        card.appendChild(fig);
       }
       var body = document.createElement("div");
       body.className = "prompt-body";
       var h3 = document.createElement("h3");
-      h3.textContent = lang === "ar" ? it.tar : it.ten;
-      var p = document.createElement("p");
-      p.className = "prompt-desc";
-      p.textContent = lang === "ar" ? it.dar : it.den;
-      body.appendChild(h3); body.appendChild(p); a.appendChild(body);
-      homeItems.appendChild(a);
+      h3.textContent = title;
+      body.appendChild(h3);
+      if (desc){
+        var p = document.createElement("p");
+        p.className = "prompt-desc";
+        p.textContent = desc;
+        body.appendChild(p);
+      }
+      var actions = document.createElement("div");
+      actions.className = "prompt-actions home-actions";
+      function actionLink(href, label, cls, external, downloadName){
+        var a = document.createElement("a");
+        a.className = cls; a.href = href;
+        if (external){ a.target = "_blank"; a.rel = "noopener"; }
+        if (downloadName) a.setAttribute("download", downloadName);
+        a.innerHTML = '<span></span>';
+        a.firstChild.textContent = label;
+        actions.appendChild(a);
+        return a;
+      }
+      var copySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      var dlSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M5 20h14"/></svg>';
+      if (it.xar || it.xen){
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button"; copyBtn.className = "copy-prompt";
+        copyBtn.innerHTML = copySvg + '<span class="copy-label"></span>';
+        copyBtn.querySelector(".copy-label").textContent = homeCat === "ai-skills" ? (lang === "ar" ? "انسخ المهارة" : "Copy skill") : homeCat === "ai-shortcuts" ? (lang === "ar" ? "نسخ المثال" : "Copy example") : I18N[lang].copy_prompt;
+        actions.appendChild(copyBtn);
+        var toggleBtn = document.createElement("button");
+        toggleBtn.type = "button"; toggleBtn.className = "toggle-prompt";
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.innerHTML = '<span class="toggle-label"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        toggleBtn.querySelector(".toggle-label").textContent = homeCat === "ai-skills" ? (lang === "ar" ? "عرض المهارة" : "Show skill") : homeCat === "ai-shortcuts" ? (lang === "ar" ? "عرض المثال" : "Show example") : I18N[lang].show_prompt;
+        actions.appendChild(toggleBtn);
+        body.appendChild(actions);
+        var detail = document.createElement("div");
+        detail.className = "prompt-detail"; detail.hidden = true;
+        var text = document.createElement("p");
+        text.className = "prompt-text";
+        var isArText = lang === "ar" && homeCat === "ai-skills";
+        text.setAttribute("dir", isArText ? "rtl" : "ltr");
+        text.setAttribute("lang", isArText ? "ar" : "en");
+        if (homeCat === "ai-skills") text.style.whiteSpace = "pre-wrap";
+        text.textContent = lang === "ar" ? (it.xar || it.xen) : (it.xen || it.xar);
+        detail.appendChild(text);
+        body.appendChild(detail);
+      } else if (homeCat === "wallpapers" && it.full){
+        var dl = actionLink(it.full, lang === "ar" ? "تحميل الخلفية" : "Download wallpaper",
+          "wp-download home-wp-download", false, it.dl || "novista-wallpaper.jpg");
+        dl.insertAdjacentHTML("afterbegin", dlSvg);
+        body.appendChild(actions);
+      } else if (homeCat === "ai-tools" && it.url){
+        var visit = actionLink(it.url, lang === "ar" ? "زيارة الأداة الرسمية" : "Visit official site",
+          "wp-download", true);
+        visit.insertAdjacentHTML("afterbegin",
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8A1.5 1.5 0 0 1 5.5 6.5H11"/></svg>');
+        body.appendChild(actions);
+      } else if (homeCat === "ringtones" && it.slug){
+        actions.className = "ring-actions home-actions";
+        var ringPlay = document.createElement("button");
+        ringPlay.type = "button"; ringPlay.className = "ring-play home-ring-play";
+        ringPlay.setAttribute("data-ring-play", it.slug);
+        ringPlay.setAttribute("data-ring-cat", it.rcat || "melodies");
+        ringPlay.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/></svg><span></span>';
+        ringPlay.querySelector("span").textContent = lang === "ar" ? "استماع" : "Listen";
+        actions.appendChild(ringPlay);
+        var ringDl = actionLink("#", lang === "ar" ? "تحميل" : "Download",
+          "ring-dl home-ring-dl", false, "novista-" + it.slug + ".mp3");
+        ringDl.setAttribute("data-ring-dl", it.slug);
+        ringDl.setAttribute("data-ring-cat", it.rcat || "melodies");
+        ringDl.insertAdjacentHTML("afterbegin", dlSvg);
+        body.appendChild(actions);
+      } else if (homeCat === "youtube" && it.vid){
+        actionLink("https://www.youtube.com/watch?v=" + it.vid,
+          lang === "ar" ? "مشاهدة على يوتيوب" : "Watch on YouTube",
+          "wp-download", true);
+        body.appendChild(actions);
+      } else {
+        var openLabels = {
+          apps: ["فتح صفحة التطبيق", "Open app page"],
+          tools: ["استخدام الأداة", "Use the tool"],
+          guides: ["قراءة الدليل", "Read the guide"],
+          "daily-question": ["العب سؤال اليوم", "Play today's question"],
+          about: ["تعرف على نوفيستا", "About NOVISTA"],
+          contact: ["تواصل معنا", "Contact us"]
+        };
+        var ol = openLabels[homeCat] || ["فتح", "Open"];
+        actionLink(homeHref(it.href), lang === "ar" ? ol[0] : ol[1], "wp-download", false);
+        body.appendChild(actions);
+      }
+      card.appendChild(body);
+      homeItems.appendChild(card);
     });
     if (exploreEmpty) exploreEmpty.hidden = matching.length > 0;
     explorePager.innerHTML = "";
@@ -744,6 +849,83 @@
           label.textContent = cardLabels(copy).copy;
         }, 1800);
       });
+    }
+  });
+
+
+  /* Homepage ringtone cards: same lazy audio files as /ringtones/,
+     one shared audio element so tones never overlap. */
+  var homeAudio = null, homeRingSlug = null, homeRingCache = {}, homeRingLoading = {};
+  function homeRingUrl(slug, cat, cb){
+    if (homeRingCache[slug]){ cb(homeRingCache[slug]); return; }
+    function build(){
+      var b64 = (window.__ringAudio || {})[slug];
+      if (!b64){ cb(null); return; }
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      homeRingCache[slug] = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+      cb(homeRingCache[slug]);
+    }
+    if ((window.__ringAudio || {})[slug]){ build(); return; }
+    if (homeRingLoading[cat]){ homeRingLoading[cat].push(build); return; }
+    homeRingLoading[cat] = [build];
+    var sc = document.createElement("script");
+    sc.src = "/assets/ringtones-audio-" + cat + ".js?v=20270102g";
+    sc.onload = function(){ var q = homeRingLoading[cat]; delete homeRingLoading[cat]; q.forEach(function(f){ f(); }); };
+    sc.onerror = function(){ delete homeRingLoading[cat]; cb(null); };
+    document.head.appendChild(sc);
+  }
+  function refreshHomeRing(){
+    var btns = document.querySelectorAll(".home-ring-play");
+    for (var i = 0; i < btns.length; i++){
+      var on = homeRingSlug === btns[i].getAttribute("data-ring-play") && homeAudio && !homeAudio.paused;
+      btns[i].querySelector("span").textContent = on ? (lang === "ar" ? "إيقاف" : "Stop") : (lang === "ar" ? "استماع" : "Listen");
+      var card = btns[i].closest(".home-item");
+      if (card) card.classList.toggle("playing", !!on);
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var ringDl = ev.target.closest ? ev.target.closest(".home-ring-dl") : null;
+    if (ringDl){
+      ev.preventDefault();
+      homeRingUrl(ringDl.getAttribute("data-ring-dl"), ringDl.getAttribute("data-ring-cat"), function(url){
+        if (!url) return;
+        var a = document.createElement("a");
+        a.href = url; a.download = ringDl.getAttribute("download") || "novista-ringtone.mp3";
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+      return;
+    }
+    var ringPlay = ev.target.closest ? ev.target.closest(".home-ring-play") : null;
+    if (ringPlay){
+      var slug = ringPlay.getAttribute("data-ring-play");
+      if (!homeAudio){
+        homeAudio = new Audio(); homeAudio.preload = "none";
+        homeAudio.addEventListener("ended", function(){ homeRingSlug = null; refreshHomeRing(); });
+      }
+      if (homeRingSlug === slug && !homeAudio.paused){
+        homeAudio.pause(); homeRingSlug = null; refreshHomeRing(); return;
+      }
+      homeRingUrl(slug, ringPlay.getAttribute("data-ring-cat"), function(url){
+        if (!url) return;
+        homeAudio.src = url; homeRingSlug = slug;
+        homeAudio.play(); refreshHomeRing();
+      });
+      return;
+    }
+    var wpDl = ev.target.closest ? ev.target.closest(".home-wp-download") : null;
+    if (wpDl){
+      ev.preventDefault();
+      var src = wpDl.getAttribute("href");
+      var name = wpDl.getAttribute("download") || "novista-wallpaper.jpg";
+      fetch(src).then(function(r){ return r.text(); }).then(function(t){
+        var m = t.match(/data:image\/[^;]+;base64,[A-Za-z0-9+/=]+/);
+        return fetch(m ? m[0] : src);
+      }).then(function(r){ return r.blob(); }).then(function(b){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+      }).catch(function(){ window.open(src, "_blank", "noopener"); });
     }
   });
 
